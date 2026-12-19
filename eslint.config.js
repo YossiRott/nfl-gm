@@ -5,7 +5,7 @@ import hooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', '.data-cache', '.npm-cache', '.tmp', 'test-results', 'playwright-report', 'src/data'] },
+  { ignores: ['.look', 'dist', 'dev-dist', 'node_modules', '.data-cache', '.npm-cache', '.tmp', 'test-results', 'playwright-report', 'src/data'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

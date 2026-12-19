@@ -57,6 +57,7 @@
 .pick { -webkit-appearance: none; appearance: none; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238896a8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.500-4.500'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 [dir='rtl'] .pick { background-position: left 12px center; }
 /* dark logos (Jets, Rams, Cowboys) get a thin light edge on the dark theme */
-.dark .rim, .rim.on-slab { filter: drop-shadow(0 0 0.8px #fff) drop-shadow(0 0 0.8px #fff); }
+.dark .rim { filter: drop-shadow(0 0 0.8px #fff) drop-shadow(0 0 0.8px #fff); }
+.rim.on-slab { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
 
 #scroll:focus-visible { outline: none; }
