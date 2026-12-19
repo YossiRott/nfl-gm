@@ -102,7 +102,7 @@ export function resolveCard(lg: League, cardId: number, opt: number): string {
     m.read = true;
     m.body = `${card.text}\n\n${t('You chose: {c}', { c: card.opts[opt].label })}\n${res}`;
   }
-  news(lg, 'event', '{h}: {r}', { h: card.title, r: res }, { pid: card.pid, tid: lg.user });
+  news(lg, 'event', p ? '{h} ({n}): {r}' : '{h}: {r}', { h: card.title, r: res, n: p ? nameOf(p) : '' }, { pid: card.pid, tid: lg.user });
   if (p && ['offfield'].includes(e.cat)) note(lg, p, ['charity', 'newborn', 'family', 'robbed', 'crash', 'podcast'].includes(e.id) ? 'praise' : 'incident', card.title);
   return res;
 }

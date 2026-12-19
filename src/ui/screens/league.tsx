@@ -102,7 +102,7 @@ export function Leaders(): JSX.Element {
     <>
       <div className="mb-3 flex gap-2"><Select label={t('Statistic')} className="flex-1" v={k} on={setK} opts={v.keys.map((x) => ({ v: x.k, label: x.name }))} /><Select label={t('Season')} v={v.y} on={setY} opts={v.years.map((x) => ({ v: x, label: String(x) }))} /></div>
       <div className="mb-3"><Seg label={t('Part of the season')} v={po} on={setPo} opts={[{ v: 0, label: t('Regular season') }, { v: 1, label: t('Playoffs') }]} /></div>
-      <Card flush>{v.rows.length ? v.rows.map((r, i) => <Row key={r.id} to={`player/${r.id}`} chev={false} right={<span className="num font-head text-[1.350rem] font-extrabold">{int(r.v)}</span>}><span className="flex items-center gap-2.5 text-sm"><span className="num w-6 text-end text-dim">{i + 1}</span><TeamName tid={r.tid} size={24} className="w-[58px] text-dim" /><span className="min-w-0 truncate"><b>{r.name}</b>{' '}<span className="text-dim">{r.pos}</span></span></span></Row>) : <Empty icon={BarChart3} title={t('No numbers yet')} text={t('Pick another season or come back after the next games.')} />}</Card>
+      <Card flush>{v.rows.length ? v.rows.map((r, i) => <Row key={r.id} to={`player/${r.id}`} chev={false} right={<span className="num font-head text-[1.350rem] font-extrabold">{int(r.v)}</span>}><span className="flex items-center gap-2.5 text-sm"><span className="num w-6 text-end text-dim">{i + 1}</span><TeamName tid={r.tid} size={24} className="w-[64px] shrink-0 text-dim" /><span className="min-w-0 truncate"><b>{r.name}</b>{' '}<span className="text-dim">{r.pos}</span></span></span></Row>) : <Empty icon={BarChart3} title={t('No numbers yet')} text={t('Pick another season or come back after the next games.')} />}</Card>
     </>
   );
 }

@@ -241,7 +241,7 @@ export const Search = ({ v, on, hint }: { v: string; on: (v: string) => void; hi
   <input type="search" value={v} onChange={(e) => on(e.target.value)} placeholder={hint} aria-label={hint} autoComplete="off" autoCorrect="off" enterKeyHint="search" className="mb-3 h-12 w-full rounded-md border border-line bg-panel px-3 text-ink placeholder:text-faint" />
 );
 export const Select = <T extends string | number>({ v, on, opts, label, className }: { v: T; on: (v: T) => void; opts: Opt<T>[]; label: string; className?: string }): JSX.Element => (
-  <select aria-label={label} value={v} onChange={(e) => on((typeof v === 'number' ? Number(e.target.value) : e.target.value) as T)} className={cx('h-12 min-w-0 rounded-md border border-line bg-panel px-2 font-medium text-ink', className)}>
+  <select aria-label={label} value={v} onChange={(e) => on((typeof v === 'number' ? Number(e.target.value) : e.target.value) as T)} className={cx('pick h-12 min-w-0 rounded-md border border-line bg-panel ps-3 pe-8 font-medium text-ink', className)}>
     {opts.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
   </select>
 );

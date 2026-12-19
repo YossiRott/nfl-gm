@@ -154,7 +154,7 @@ export function Captains(): JSX.Element {
       <p className="mb-3 text-sm text-dim">{t('{n} of 6 captains. Leaders calm the team when a game gets tight.', { n: v.ids.length })}</p>
       <Card flush>{v.rows.map((p) => {
         const on = v.ids.includes(p.id);
-        return <div key={p.id} className="flex items-center border-t border-line/60 first:border-0"><PlayerRow p={p} className="flex-1 !border-0" sub={t('Leadership: {l}', { l: p.leadName })} /><Button small kind={on ? 'main' : 'soft'} icon={on ? Crown : undefined} aria-pressed={on} className="me-2" onClick={() => void act('captain', p.id)}>{on ? t('Captain') : t('Name')}</Button></div>;
+        return <div key={p.id} className="flex items-center border-t border-line/60 first:border-0"><PlayerRow p={p} className="min-w-0 flex-1 !border-0" sub={t('Leadership: {l}', { l: p.leadName })} /><Button small kind={on ? 'main' : 'soft'} icon={on ? Crown : undefined} aria-pressed={on} className="me-2" onClick={() => void act('captain', p.id)}>{on ? t('Captain') : t('Choose')}</Button></div>;
       })}</Card>
     </>
   );
@@ -182,7 +182,7 @@ export function Inactives(): JSX.Element {
     <>
       <p className="num mb-3 text-sm text-dim">{t('{n} of 48 dress for the game.', { n: v.up })}{' '}{v.auto ? t('The staff picks the list.') : t('You picked this list.')}</p>
       <Button full className="mb-3" onClick={() => void act('autoInactive')}>{t('Use the staff list')}</Button>
-      <Card flush>{v.rows.map((p) => <div key={p.id} className={cx('flex items-center border-t border-line/60 first:border-0', p.sit && 'bg-raised/60')}><PlayerRow p={p} className="flex-1 !border-0" /><Button small kind={p.sit ? 'line' : 'soft'} aria-pressed={p.sit} disabled={!p.can} className="me-2 min-w-[84px]" onClick={() => void act('inactive', p.id)}>{!p.can ? t('Out') : p.sit ? t('Sits') : t('Dresses')}</Button></div>)}</Card>
+      <Card flush>{v.rows.map((p) => <div key={p.id} className={cx('flex items-center border-t border-line/60 first:border-0', p.sit && 'bg-raised/60')}><PlayerRow p={p} className="min-w-0 flex-1 !border-0" /><Button small kind={p.sit ? 'line' : 'soft'} aria-pressed={p.sit} disabled={!p.can} className="me-2 min-w-[84px]" onClick={() => void act('inactive', p.id)}>{!p.can ? t('Out') : p.sit ? t('Sits') : t('Dresses')}</Button></div>)}</Card>
     </>
   );
 }
@@ -224,7 +224,7 @@ export function Camp(): JSX.Element {
       {!v.battles.length && v.phase !== 'OTA' && <Card><Empty icon={Sun} title={t('No open competitions')} text={t('Close battles for starting jobs appear here in training camp.')} /></Card>}
       {v.battles.map((b) => b.a && b.b && (
         <Card key={b.i} title={b.slot} flush>
-          {[b.a, b.b].map((p, i) => <div key={p.id} className="flex items-center border-t border-line/60"><PlayerRow p={p} className="flex-1 !border-0" right={<span className="num font-head text-xl font-bold">{i ? b.sb : b.sa}</span>} />{b.winner === null ? <Button small className="me-2" onClick={() => void act('battle', b.i, p.id)}>{t('Name starter')}</Button> : b.winner === p.id ? <span className="me-3"><Pill tone="good">{t('Starter')}</Pill></span> : null}</div>)}
+          {[b.a, b.b].map((p, i) => <div key={p.id} className="flex items-center border-t border-line/60"><PlayerRow p={p} className="min-w-0 flex-1 !border-0" right={<span className="num font-head text-xl font-bold">{i ? b.sb : b.sa}</span>} />{b.winner === null ? <Button small className="me-2" onClick={() => void act('battle', b.i, p.id)}>{t('Name starter')}</Button> : b.winner === p.id ? <span className="me-3"><Pill tone="good">{t('Starter')}</Pill></span> : null}</div>)}
           <div className="px-3 pb-3 pt-2"><div className="flex h-2 overflow-hidden rounded-sm"><span className="bg-fill" style={{ width: `${b.sa}%` }} /><span className="flex-1 bg-accent2" /></div>{b.log.length > 0 && <ul className="mt-2.5 space-y-1 text-sm text-dim">{b.log.slice(-4).reverse().map((x, i) => <li key={i}>{x}</li>)}</ul>}</div>
         </Card>
       ))}

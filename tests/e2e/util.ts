@@ -1,3 +1,7 @@
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import type { AddressInfo, Socket } from 'node:net';
 import { expect, type Page } from '@playwright/test';
 
 /** Collects console errors and crashes; call the returned function at the end of a test. */
@@ -13,8 +17,8 @@ export function watch(page: Page): () => void {
 export const path = async (page: Page, p: string): Promise<void> => {
   await page.evaluate((x) => void (location.hash = `/${x}`), p);
 };
-export async function newCareer(page: Page, o: { team?: string; conf?: 'AFC' | 'NFC'; deleg?: string; name?: string } = {}): Promise<void> {
-  await page.goto('./');
+export async function newCareer(page: Page, o: { team?: string; conf?: 'AFC' | 'NFC'; deleg?: string; name?: string; url?: string } = {}): Promise<void> {
+  await page.goto(o.url ?? './');
   await page.getByRole('button', { name: 'New career' }).click();
   await page.getByLabel('Your name').fill(o.name ?? 'Test Coach');
   await page.getByRole('button', { name: 'Next' }).click();
@@ -46,4 +50,18 @@ export async function clear(page: Page): Promise<void> {
     else if (b === 'career-end') await api('unretire');
     else return;
   }
+}
+
+const MIME: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+/** A tiny server for dist/ that a test can switch off in the middle. */
+export async function serve(): Promise<{ url: string; stop: () => Promise<void> }> {
+  const open = new Set<Socket>();
+  const srv = createServer((q, r) => {
+    const f = join('dist', decodeURIComponent(new URL(q.url ?? '/', 'http://x').pathname).replace(/\/$/, '/index.html'));
+    if (!existsSync(f) || !statSync(f).isFile()) return void r.writeHead(404).end();
+    r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }).end(readFileSync(f));
+  });
+  srv.on('connection', (s) => { open.add(s); s.on('close', () => open.delete(s)); });
+  await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', ok));
+  return { url: `http://127.0.0.1:${(srv.address() as AddressInfo).port}/`, stop: () => new Promise<void>((ok) => { srv.close(() => ok()); open.forEach((s) => s.destroy()); }) };
 }

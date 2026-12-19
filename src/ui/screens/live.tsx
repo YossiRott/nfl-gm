@@ -69,14 +69,14 @@ export function Live(): JSX.Element {
           <div className={cx('transition-opacity', busy && 'pointer-events-none opacity-60')}>
             {v.chal && (
               <Card title={t('Throw the challenge flag?')}><p className="mb-3 text-sm">{v.chal.text}{' '}<span className="text-dim">{t('{n} challenges left. A lost one costs a timeout.', { n: v.chal.left })}</span></p>
-                <div className="grid grid-cols-2 gap-2"><Button icon={Flag} kind="main" disabled={v.chal.left <= 0 || !v.chal.hint} onClick={() => void run(async () => { const r = await act('liveChallenge'); if (r.ok) useApp.getState().toast(r.data ? t('The call is overturned!') : t('The call stands.'), r.data ? 'ok' : 'bad'); })}>{t('Challenge')}</Button><Button onClick={step}>{t('Accept the call')}</Button></div></Card>
+                <div className="grid grid-cols-2 gap-2"><Button icon={Flag} kind="main" disabled={v.chal.left <= 0 || !v.chal.hint} onClick={() => void run(async () => { const r = await act('liveChallenge'); if (r.ok) useApp.getState().toast(r.data ? t('The call is overturned!') : t('The call stands.'), r.data ? 'ok' : 'bad'); })}>{t('Challenge')}</Button><Button data-next onClick={step}>{t('Accept the call')}</Button></div></Card>
             )}
             {!v.chal && v.phase === 'half' && <HalfTime v={v} cont={step} plan={() => setSheet('plan')} />}
             {!v.chal && v.phase !== 'half' && (v.need === 'off' || v.need === 'fourth') && <Offense v={v} off={off} />}
             {!v.chal && v.phase !== 'half' && v.need === 'def' && <Defense v={v} go={(d) => void run(() => act('liveStep', { def: d }))} coord={step} />}
-            {!v.chal && v.phase !== 'half' && v.need === 'pat' && <Card title={t('After the touchdown')}>{v.two && <p className="mb-3 text-sm text-dim">{v.two}</p>}<div className="grid grid-cols-2 gap-2"><Button kind="main" onClick={() => void run(() => act('liveStep', { pat: 1 }))}>{t('Kick the extra point')}</Button><Button onClick={() => void run(() => act('liveStep', { pat: 2 }))}>{t('Go for two')}</Button></div></Card>}
-            {!v.chal && v.phase !== 'half' && v.need === 'kick' && <Card title={t('Kick-off')}><div className="grid grid-cols-2 gap-2"><Button kind="main" onClick={() => void run(() => act('liveStep', { onside: false }))}>{t('Kick deep')}</Button><Button onClick={() => void run(() => act('liveStep', { onside: true }))}>{t('Onside kick')}</Button></div></Card>}
-            {!v.chal && v.phase !== 'half' && !v.need && <Button full kind="main" className="mb-3" onClick={step}>{t('Next play')}</Button>}
+            {!v.chal && v.phase !== 'half' && v.need === 'pat' && <Card title={t('After the touchdown')}>{v.two && <p className="mb-3 text-sm text-dim">{v.two}</p>}<div className="grid grid-cols-2 gap-2"><Button kind="main" data-next onClick={() => void run(() => act('liveStep', { pat: 1 }))}>{t('Kick the extra point')}</Button><Button onClick={() => void run(() => act('liveStep', { pat: 2 }))}>{t('Go for two')}</Button></div></Card>}
+            {!v.chal && v.phase !== 'half' && v.need === 'kick' && <Card title={t('Kick-off')}><div className="grid grid-cols-2 gap-2"><Button kind="main" data-next onClick={() => void run(() => act('liveStep', { onside: false }))}>{t('Kick deep')}</Button><Button onClick={() => void run(() => act('liveStep', { onside: true }))}>{t('Onside kick')}</Button></div></Card>}
+            {!v.chal && v.phase !== 'half' && !v.need && <Button full kind="main" data-next className="mb-3" onClick={step}>{t('Next play')}</Button>}
             {v.phase !== 'half' && <div className="mb-3 grid grid-cols-4 gap-1.5">
               <Tool icon={Timer} label={t('Timeout')} off={!mine.to} on={() => void run(() => act('liveTimeout', false))} />
               <Tool icon={HandMetal} label={t('Calm them')} off={!mine.to} on={() => void run(() => act('liveTimeout', true))} />
@@ -207,7 +207,7 @@ function HalfTime({ v, cont, plan }: { v: LV; cont: () => void; plan: () => void
         <><p className="mb-3 text-sm text-dim">{t('The team looks {m}. What do you tell them?', { m: v.side[v.me].mood.toLowerCase() })}</p>
           <div className="space-y-2">{SPEECH.map(([k, l, s]) => <button key={k} type="button" data-speech={k} onClick={() => void act('liveSpeech', k).then((r) => r.ok && setRes(r.data))} className="press flex min-h-[52px] w-full flex-col justify-center rounded-md bg-raised px-3.5 text-start"><b className="text-[0.95rem]">{t(l)}</b><span className="text-[0.8rem] text-dim">{t(s)}</span></button>)}</div></>
       ) : <p className={cx('mb-1 font-medium', res && (res.good ? 'text-good' : 'text-bad'))}>{res?.text ?? t('You have spoken to the team.')}</p>}
-      <div className="mt-3 grid grid-cols-2 gap-2"><Button icon={ClipboardList} onClick={plan}>{t('Adjust the plan')}</Button><Button kind="main" onClick={cont}>{t('Second half')}</Button></div>
+      <div className="mt-3 grid grid-cols-2 gap-2"><Button icon={ClipboardList} onClick={plan}>{t('Adjust the plan')}</Button><Button kind="main" data-next onClick={cont}>{t('Second half')}</Button></div>
     </Card>
   );
 }
@@ -253,5 +253,5 @@ function LiveStats({ v }: { v: LV }): JSX.Element {
   );
 }
 const Over = ({ v, finish, busy }: { v: LV; finish: () => void; busy: boolean }): JSX.Element => (
-  <Card><div className="py-4 text-center"><h2 className="text-[2.500rem] font-extrabold">{v.margin > 0 ? t('You win!') : v.margin < 0 ? t('You lose.') : t('It is a tie.')}</h2><p className="mb-4 text-dim">{v.margin > 0 ? t('The locker room is loud tonight.') : t('There will be questions tomorrow.')}</p><Button kind="main" full busy={busy} onClick={finish}>{t('Game report')}</Button></div></Card>
+  <Card><div className="py-4 text-center"><h2 className="text-[2.500rem] font-extrabold">{v.margin > 0 ? t('You win!') : v.margin < 0 ? t('You lose.') : t('It is a tie.')}</h2><p className="mb-4 text-dim">{v.margin > 0 ? t('The locker room is loud tonight.') : t('There will be questions tomorrow.')}</p><Button kind="main" data-next full busy={busy} onClick={finish}>{t('Game report')}</Button></div></Card>
 );

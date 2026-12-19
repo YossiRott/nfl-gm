@@ -52,7 +52,7 @@ function Class({ v }: { v: DV }): JSX.Element {
   return (
     <>
       <Card title={t('Scouting')} help="scouting">
-        <KV k={t('Points left')} v={t('{a} of {b}', { a: v.pts, b: v.budget })} /><KV k={t('Head scout')} v={v.scout ?? t('Vacant')} /><KV k={t('Interviews left')} v={v.iv} /><KV k={t('Your needs')} v={v.needs.join(', ')} />
+        <KV k={t('Points left')} v={t('{a} of {b}', { a: v.pts, b: v.budget })} /><KV k={t('Head scout')} v={v.scout ?? t('Vacant')} /><KV k={t('Interviews left')} v={v.iv} /><KV k={t('Your needs')} v={v.needs.join(', ') || t('None')} />
         <div className="mt-2.5 grid grid-cols-2 gap-2"><Button small icon={Wand2} disabled={v.pts < v.cost.report[0]} onClick={() => void act('autoScout')}>{t('Let scouts decide')}</Button><Button small icon={Find} onClick={() => setReg(true)}>{t('Scout a region')}</Button></div>
       </Card>
       <Search v={q} on={setQ} hint={t('Name or college')} />

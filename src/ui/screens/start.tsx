@@ -72,7 +72,7 @@ function Continue({ s, busy }: { s: SaveMeta; busy: boolean }): JSX.Element {
   const tm = TEAMS.find((x) => x.abbr === s.abbr)!;
   const c = slabColor(tm.c1, tm.c2, false);
   return (
-    <button type="button" disabled={busy} onClick={() => void open(s.key)} style={{ background: c, color: onColor(c) }} className="press flex min-h-[76px] w-full items-center gap-3 rounded-lg px-4 text-start">
+    <button type="button" data-save disabled={busy} onClick={() => void open(s.key)} style={{ background: c, color: onColor(c) }} className="press flex min-h-[76px] w-full items-center gap-3 rounded-lg px-4 text-start">
       <TeamBadge t={tm} size={50} />
       <span className="min-w-0 flex-1 leading-tight"><span className="flex items-center gap-1.5 font-head text-[1.4rem] font-bold"><Play size={18} fill="currentColor" aria-hidden />{t('Continue')}</span><span className="block truncate text-sm">{t('{c}, {t}', { c: s.coach, t: s.team })}</span><span className="num block text-[0.8rem] opacity-90">{t('{y} season, {r}. Saved {a}', { y: s.season, r: s.rec, a: ago(s.at) })}</span></span>
     </button>

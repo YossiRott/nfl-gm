@@ -4,7 +4,7 @@ export const rgb = (hex: string): RGB => {
   const h = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB;
 };
-const lum = (c: RGB): number => {
+export const lum = (c: RGB): number => {
   const [r, g, b] = c.map((v) => {
     const x = v / 255;
     return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;

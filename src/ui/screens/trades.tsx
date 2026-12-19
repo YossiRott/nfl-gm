@@ -65,7 +65,7 @@ function Center({ tid }: { tid: number }): JSX.Element {
       <Tabs v="c" on={(x) => x === 'o' && go('trade-offers')} opts={[{ v: 'c', label: t('Make a trade') }, { v: 'o', label: t('Offers for you'), n: h.offers }]} />
       {!v.open && <Note tone="warn">{t('Trades are closed. They open again after the season.')}</Note>}
       <Select label={t('Trade partner')} v={tid} className="mb-3 w-full" on={(x) => { draft = null; go(`trades/${x}`, true); }} opts={h.teams.filter((x) => x.tid !== h.user).map((x) => ({ v: x.tid, label: `${x.city} ${x.name} (${x.w}-${x.l})` }))} />
-      <Card><KV k={t('General manager')} v={`${v.gm}, ${t(v.type)}`} /><KV k={t('Direction')} v={v.strat === 'win' ? t('Win now') : v.strat === 'rebuild' ? t('Rebuilding') : t('Balanced')} help="strat" /><KV k={t('Looking for')} v={v.needs.join(', ')} /><KV k={t('Cap space')} v={t('you {a}, they {b}', { a: money(v.me.space), b: money(v.them.space) })} /></Card>
+      <Card><KV k={t('General manager')} v={`${v.gm}, ${t(v.type)}`} /><KV k={t('Direction')} v={v.strat === 'win' ? t('Win now') : v.strat === 'rebuild' ? t('Rebuilding') : t('Balanced')} help="strat" /><KV k={t('Looking for')} v={v.needs.join(', ') || t('Nothing special')} /><KV k={t('Cap space')} v={t('you {a}, they {b}', { a: money(v.me.space), b: money(v.them.space) })} /></Card>
       {list('give')}{list('get')}
       {e && (
         <Card title={t('What he thinks')} help="trades">
