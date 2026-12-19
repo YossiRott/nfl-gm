@@ -3,6 +3,8 @@ import type { GamePlan, Injury, PlayLog, StatLine, TeamBox, Weather } from '../t
 import type { Mind } from './context/contextConfig';
 
 export interface SideState {
+  /** team character at kick-off (averages of the starters) */
+  base?: { ego: number; disc: number; comp: number; lead: number; cmp: number; age: number; mor: number };
   tid: number; score: number; to: number; mom: number; mind: Mind; maxLead: number;
   box: TeamBox; lines: Record<number, StatLine>;
   fat: Record<number, number>;
@@ -48,6 +50,8 @@ export interface GameState {
   logAll: boolean;
   keySeen: string;
   defCall: string;
+  /** what the line-ups were built from, so a game saved in mid-drive resumes identically */
+  mark?: string;
 }
 
 export const newBox = (): TeamBox => ({ q: [0, 0, 0, 0], plays: 0, ry: 0, ra: 0, py: 0, pa: 0, pc: 0, sk: 0, sky: 0, int: 0, fl: 0, pen: 0, peny: 0, fd: 0, td3: [0, 0], td4: [0, 0], top: 0, rz: [0, 0], fga: 0, fgm: 0, punts: 0, fs: 0 });

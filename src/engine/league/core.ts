@@ -28,7 +28,7 @@ export const teamName = (tm: Team): string => `${tm.city} ${tm.name}`;
 /** Everyone under contract with a team (active, practice squad, IR, suspended ...). */
 export const allOf = (lg: League, tid: number): Player[] => lg.players.filter((p) => p.tid === tid);
 /** Counts against the 53/90-man limit. */
-export const onRoster = (p: Player): boolean => p.st === 'A';
+export const onRoster = (p: Player): boolean => p.st === 'A' && !p.elev;
 export const activeRoster = (lg: League, tid: number): Player[] => lg.players.filter((p) => p.tid === tid && p.st === 'A');
 export const canPlay = (p: Player): boolean => p.st === 'A' && p.susp === 0 && !p.holdout && (!p.inj || (p.inj.plan === 'play' && !p.inj.conc));
 
@@ -141,6 +141,7 @@ export function removeFromTeam(lg: League, p: Player): void {
   p.block = undefined;
   p.untouch = undefined;
   p.irWk = undefined;
+  p.elev = undefined;
 }
 export function joinTeam(lg: League, p: Player, tid: number): void {
   if (p.tid >= 0 && p.tid !== tid) removeFromTeam(lg, p);

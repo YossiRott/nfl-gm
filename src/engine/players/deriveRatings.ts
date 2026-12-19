@@ -44,7 +44,7 @@ export interface Derived { ovr: number; pot: number; arch: string; r: Ratings; p
 
 /** rank / (league-wide starting slots) -> OVR */
 export const QUANTILE: [number, number][] = [
-  [0, 98], [0.035, 95], [0.08, 92], [0.15, 89.5], [0.3, 85.5], [0.5, 81.5], [0.75, 77.5], [1, 74], [1.3, 70], [1.7, 66], [2.2, 62.5], [3, 58], [4, 54], [6, 49],
+  [0, 98], [0.012, 94], [0.05, 90.5], [0.13, 86.5], [0.3, 82.5], [0.5, 79], [0.75, 75.5], [1, 72.5], [1.3, 69], [1.7, 65.5], [2.2, 62], [3, 58], [4, 54], [6, 49],
 ];
 const DRAFT_OVR: [number, number][] = [[1, 80], [5, 78], [15, 75.5], [32, 73], [64, 70], [100, 67.5], [150, 65], [220, 62], [260, 60]];
 export const draftPrior = (pick: number | null): number => (pick ? curve(DRAFT_OVR, pick) : 58);

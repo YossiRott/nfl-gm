@@ -44,6 +44,9 @@ function realContract(id: number, season: number): Contract | null {
   const c = RAW_CONTRACTS[id];
   if (!c) return null;
   const yrs = c.y.map(([y, base, sb, rb, g]) => ({ y, base, sb, rb, g, inc: 0 }));
+  // real deals often end in placeholder years with absurd salaries that never get paid: treat them as void years
+  const fake = yrs.findIndex((x) => x.y > season && x.base + x.rb > START_CAP * 0.235);
+  if (fake > 0) for (const x of yrs.slice(fake)) x.base = x.rb = x.g = 0;
   if (!yrs.length || yrs[0].y > season || yrs[0].base + yrs[0].rb <= 0) return null;
   let voidYrs = 0;
   for (let i = yrs.length - 1; i > 0 && yrs[i].base + yrs[i].rb <= 0; i--) voidYrs++;
@@ -193,6 +196,7 @@ function fillRoster(lg: League, tm: Team): void {
     }
   }
   trimTo53(lg, tm, min);
+  for (const p of list().filter((x) => x.st === 'P').sort((a, b) => b.pot + b.ovr - a.pot - a.ovr).slice(16)) cutPlayer(lg, p, { silent: true, free: true });
   while (list().filter((p) => p.st === 'A').length < 53) {
     const best = [...list().filter((p) => p.st === 'P'), ...lg.players.filter((p) => p.tid === -1)].sort((a, b) => b.ovr - a.ovr)[0];
     if (!best) break;

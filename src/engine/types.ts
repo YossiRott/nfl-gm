@@ -106,7 +106,9 @@ export interface Player {
   prog?: number[];
   dev?: number; // in-season micro progression accumulator
   since?: number; // season he joined the team
-  opp5?: boolean;
+  elev?: number; // elevated from the practice squad for this week
+  elevN?: number; // elevations used this season
+  yrsFA?: number; // seasons spent as a free agent
 }
 
 export type Focus = 'runO' | 'passO' | 'runD' | 'passD' | 'rz' | 'two' | 'st' | 'opp' | 'rook' | 'cond' | 'noise';
@@ -204,6 +206,7 @@ export interface DraftState {
   mock: { n: number; pid: number; tid: number }[];
   grades: Record<number, string>;
   udfa: boolean;
+  auto?: boolean;
   pts: number; // scouting points left
   interviews: number;
 }

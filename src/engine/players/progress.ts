@@ -76,6 +76,8 @@ export function yearlyStep(lg: League, p: Player): number {
     d = -dec * (0.45 + Math.min(1.3, past * 0.17)) * (1.25 - p.per.work / 330) + gauss(lg, 0, 1.3);
     if (p.injHist.some((i) => i.y === lg.season && i.w >= 16)) d -= 1;
   }
+  // staying on top is harder than getting there
+  if (before > 87) d -= (before - 87) * 0.17;
   // talent itself is re-evaluated every year: late bloomers and busts
   if (age <= 25) {
     const boom = p.sc ? p.sc.boom * 0.28 : 0;

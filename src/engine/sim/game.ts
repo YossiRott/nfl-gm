@@ -13,7 +13,7 @@ import {
   attendance, clutchLevel, clutchPts, crowdBase, crowdDefPts, crowdDrift, crowdHit, homeEdge, kickAdj, mindFx, momDecay, momHit, momPts, nextMind, noiseMult, noisePressure, bigLead,
   type MomEvent,
 } from './context/context';
-import { allOf, findP, shortName } from '../league/core';
+import { allOf, findP, modSum, perk, shortName } from '../league/core';
 import { fitDelta } from '../players/fit';
 import { inactivesFor } from '../league/depth';
 import { hurtPenalty, rollInjury } from './injuries';
@@ -90,8 +90,25 @@ export class Sim {
   private undo: [0 | 1, number, StatKey, number][] = [];
   private boxUndo: [0 | 1, 'ry' | 'ra' | 'py' | 'pa' | 'pc' | 'fd', number][] = [];
   constructor(public lg: League, public gs: GameState) {
+    const now = gs.mark ? this.snapshot() : '';
+    if (gs.mark) this.restore(gs.mark);
     this.build(0);
     this.build(1);
+    if (now) this.restore(now);
+    else this.remember();
+  }
+  /** Everything lineup() reads from the game state. */
+  private snapshot(): string {
+    const { q, clock, snap, side } = this.gs;
+    return JSON.stringify({ q, clock, snap, side: side.map(({ fat, out, bench, ejected, qb, score, ds }) => ({ fat, out, bench, ejected, qb, score, ds })) });
+  }
+  private restore(s: string): void {
+    const { side, ...g } = JSON.parse(s) as Pick<GameState, 'q' | 'clock' | 'snap' | 'side'>;
+    Object.assign(this.gs, g);
+    for (const i of [0, 1] as const) Object.assign(this.gs.side[i], side[i]);
+  }
+  private remember(): void {
+    if (this.gs.logAll) this.gs.mark = this.snapshot();
   }
 
   // ------------------------------------------------------------------ setup
@@ -105,7 +122,7 @@ export class Sim {
     const bias = lg.user === tm.tid ? [1.5, 0, -0.7, -1.5][lg.set.diff] : 0;
     const form = gauss({ rng: hashSeed(lg.seed, gs.gid, s) }, 0, 1.7);
     const chem = (tm.chem - 60) * 0.028;
-    const mods = lg.mods.filter((m) => m.k === `perf:${tm.tid}`).reduce((a, m) => a + m.v, 0);
+    const mods = modSum(lg, `perf:${tm.tid}`) + (lg.user === tm.tid ? perk(lg, 'tactician') * 0.12 : 0);
     for (const p of act) {
       const ctr = p.ct && p.ct.yrs[p.ct.yrs.length - 1].y === lg.season && p.ct.kind !== 'ps' ? (p.per.ego > 70 && p.mor < 50 ? -0.8 : 0.5) : 0;
       d[p.id] = fitDelta(p, tm) + (p.mor - 70) * 0.032 - hurtPenalty(p.inj) + chem + bias + ctr + mods - p.fat * 0.02 + form + (gs.edge[s] ?? 0) + (gs.playoff && p.exp < 3 ? CTX.clutch.playoffNerves * gs.psych * 0.6 : 0);
@@ -118,7 +135,8 @@ export class Sim {
     ctx.lu = this.lineup(s, ctx);
     const first = [...ctx.lu.wr, ...ctx.lu.ol, ...ctx.lu.dl, ...ctx.lu.lb, ...ctx.lu.cb, ctx.lu.qb, ctx.lu.rb[0], ctx.lu.fs, ctx.lu.ss];
     const captains = tm.captains.map((id) => ctx.by.get(id)).filter((p): p is Player => !!p);
-    ctx.mind = {
+    // fixed at kick-off and stored with the game, so a resumed game keeps the same team character
+    ctx.mind = gs.side[s].base ??= {
       ego: avg(first.map((p) => p.per.ego)), disc: avg(first.map((p) => p.r.dis)), comp: avg(first.map((p) => p.per.comp)), cmp: avg(first.map((p) => p.r.cmp)), age: avg(first.map((p) => lg.season - p.born)), mor: avg(first.map((p) => p.mor)),
       lead: avg(first.map((p) => p.per.lead)) * 0.6 + (captains.length ? avg(captains.map((p) => p.per.lead)) : 50) * 0.4,
     };
@@ -213,6 +231,7 @@ export class Sim {
   refresh(): void {
     this.c[0].lu = this.lineup(0, this.c[0]);
     this.c[1].lu = this.lineup(1, this.c[1]);
+    this.remember();
   }
 
   // ------------------------------------------------------------------ bookkeeping
@@ -917,7 +936,7 @@ export class Sim {
     const qb = o.qb;
     const R = (p: Player, a: Attr): number => this.r(s, p, a);
     const RD = (p: Player, a: Attr): number => this.r(d, p, a);
-    const clutch = clutchPts(qb.r.cmp + fx.cmp, lvl, gs.psych);
+    const clutch = clutchPts(qb.r.cmp + fx.cmp, lvl, gs.psych) + (lvl > 0 && this.c[s].tm.tid === this.lg.user ? perk(this.lg, 'clock') * 0.5 : 0) + modSum(this.lg, 'rule:pass');
     const two = gs.clock < 130 && (gs.q === 2 || gs.q === 4) ? (this.c[s].prep.two ?? 0) - (this.c[d].prep.two ?? 0) : 0;
     const prep = (this.c[s].prep.passO ?? 0) - (this.c[d].prep.passD ?? 0) + (this.c[s].prep.opp ?? 0) - (this.c[d].prep.opp ?? 0) + two + (gs.ball > 80 ? (this.c[s].prep.rz ?? 0) - (this.c[d].prep.rz ?? 0) : 0);
     const t0 = type as keyof typeof C.press;
@@ -1032,7 +1051,7 @@ export class Sim {
     const dD = clamp(1.9 - this.c[d].mind.disc / 80, 0.45, 1.7) * fd.pen * (sd.anger ? CTX.anger.pen : 1) * pm;
     const u0 = rand(gs);
     const blow = Math.abs(this.margin(0)) >= 21 ? 1.25 : 1;
-    const hot = (gs.rival ? CTX.rivalry.foul : 1) * blow;
+    const hot = (gs.rival ? CTX.rivalry.foul : 1) * blow * (1 + modSum(this.lg, `foul:${gs.gid}`));
     const deep = R.type === 'deep' || R.type === 'trick' || R.air > 17;
     const list: [string, number, 0 | 1, number, boolean][] = [
       // name, probability, guilty side, yards, personal foul

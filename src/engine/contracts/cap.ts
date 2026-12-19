@@ -138,7 +138,10 @@ export function restructure(c: Contract, y: number, minSalary: number): number {
 }
 
 /** Open-market yearly value. The curve is fitted to real 2026 contracts: share of cap = max * ((ovr-60)/37)^exp. */
-export function marketShare(pos: Pos, ovr: number): number {
+/** The price curve was fitted on a steeper rating scale; this maps today's ratings onto it. */
+const PRICE_SCALE: [number, number][] = [[58, 58], [62, 62.5], [65.5, 66], [69, 70], [72.5, 74], [75.5, 77.5], [79, 81.5], [83, 85.5], [86.5, 90], [90.5, 93], [94, 96], [99, 99]];
+export function marketShare(pos: Pos, o: number): number {
+  const ovr = curve(PRICE_SCALE, o);
   const [mx, ex] = POS[pos].mkt;
   return mx * Math.pow(clamp((ovr - 60) / 37, 0, 1.05), ex);
 }
