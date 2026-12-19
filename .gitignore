@@ -1,0 +1,14 @@
+node_modules
+dist
+dev-dist
+.data-cache
+test-results
+playwright-report
+*.tsbuildinfo
+*.log
+# local-only automation files (not needed to build or run the game)
+run.ps1
+NFL_GM_Build_Prompt.md
+.claude
+.npm-cache
+.tmp
