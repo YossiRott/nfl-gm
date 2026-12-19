@@ -104,6 +104,7 @@ export interface Player {
   ask?: number; // free agent asking APY
   irWk?: number;
   prog?: number[];
+  r0?: number[]; // ratings at the start of the season (user's team only)
   dev?: number; // in-season micro progression accumulator
   since?: number; // season he joined the team
   elev?: number; // elevated from the practice squad for this week

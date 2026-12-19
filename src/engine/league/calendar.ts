@@ -354,7 +354,7 @@ export const SIM_TARGETS: { key: SimTarget; name: string; ph: Phase[] }[] = [
   { key: 'camp', name: 'Training camp', ph: ['DRAFT', 'OTA', 'FA'] },
   { key: 'opener', name: 'Week 1', ph: ['DRAFT', 'OTA', 'CAMP', 'PRE'] },
 ];
-function arrived(lg: League, k: SimTarget): boolean {
+export function arrived(lg: League, k: SimTarget): boolean {
   switch (k) {
     case 'deadline': return lg.phase === 'REG' && lg.week >= 9;
     case 'regEnd': return lg.phase === 'PO';

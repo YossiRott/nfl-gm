@@ -11,6 +11,7 @@ import { retireChance, yearlyStep } from '../players/progress';
 import { HIREABLE, applySchemes, refillStaffPool, staffPayroll, staffSalary, staffScore } from '../staff/staff';
 import { jobOffers, ownerReview, setGoals, yearlyBusiness } from '../owner/owner';
 import { compensatory, rolloverCap } from '../ai/freeagency';
+import { snapRatings } from './manage';
 import { newDraft, setOrder } from '../draft/draft';
 import { t } from '../../i18n/en';
 
@@ -279,5 +280,6 @@ export function openSeason(lg: League): void {
     if (x.tid !== lg.user || lg.set.autoPlay || !x.captains.length) x.captains = pickCaptains(lg, x);
   }
   relationships(lg);
+  snapRatings(lg);
   setGoals(lg);
 }

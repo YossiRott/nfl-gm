@@ -2,6 +2,19 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
+import { readdirSync } from 'node:fs';
+import type { Plugin } from 'vite';
+
+/** Writes assets.json: the complete file list the in-app "Ready for offline" check compares with Cache Storage. */
+const assetList = (): Plugin => ({
+  name: 'asset-list',
+  apply: 'build',
+  generateBundle(_, bundle) {
+    const pub = (d: string): string[] => readdirSync(`public/${d}`, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? pub(`${d}${e.name}/`) : [`${d}${e.name}`]));
+    const all = [...Object.keys(bundle), ...pub('')].filter((f) => /\.(js|css|html|svg|png|ico|json|woff2)$/.test(f) && !/^(sw|workbox-)/.test(f));
+    this.emitFile({ type: 'asset', fileName: 'assets.json', source: JSON.stringify([...new Set([...all, 'index.html', 'assets.json'])]) });
+  },
+});
 
 // base './' keeps every URL relative, so the same build works at
 // https://<user>.github.io/<repo>/, on a root domain, or via drag-and-drop hosting.
@@ -26,6 +39,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    assetList(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
