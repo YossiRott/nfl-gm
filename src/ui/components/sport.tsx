@@ -126,7 +126,7 @@ export function StatTable<T>({ rows, cols, keyOf, onRow, sort, mark }: { rows: T
     return (x < y ? -1 : x > y ? 1 : 0) * (by!.up ? 1 : -1);
   }) : rows;
   return (
-    <div className="hscroll">
+    <div className="hscroll" tabIndex={0} role="region" aria-label={t('Table')}>
       <table className="num w-full text-sm">
         <thead>
           <tr className="border-b border-line text-dim">

@@ -109,15 +109,15 @@ function ScoreBug({ v }: { v: LV }): JSX.Element {
   const play = v.phase === 'play';
   if (!a || !b) return <Loading />;
   const half = (i: 0 | 1, x: typeof a, s: React.CSSProperties): JSX.Element => (
-    <div style={s} className={cx('flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5', i && 'flex-row-reverse')}>
+    <div style={s} className={cx('flex min-w-0 flex-1 items-center gap-1.5 px-2 py-1.5', i && 'flex-row-reverse')}>
       <TeamBadge t={x} size={36} className="on-slab" />
-      <div className={cx('min-w-0 leading-none', i && 'text-right')}><span className="flex items-center gap-1 font-head text-[1.1rem] font-extrabold">{x.abbr}{v.poss === i && play && <span aria-label={t('has the ball')} className="inline-block h-2 w-3 rounded-full bg-current" />}</span><span className={cx('mt-1 flex gap-[3px]', i && 'justify-end')} aria-label={t('{n} timeouts', { n: v.side[i].to })}>{[0, 1, 2].map((n) => <span key={n} className={cx('h-[4px] w-2.5 bg-current', n >= v.side[i].to && 'opacity-25')} />)}</span></div>
-      <span data-testid={`score${i}`} className={cx('num font-head text-[2.700rem] font-extrabold leading-none', i ? 'me-auto' : 'ms-auto')}>{v.side[i].score}</span>
+      <div className={cx('min-w-0 leading-none', i && 'text-right')}><span className="flex items-center gap-1 font-head text-[1.1rem] font-extrabold">{x.abbr}{v.poss === i && play && <span role="img" aria-label={t('has the ball')} className="inline-block h-2 w-3 rounded-full bg-current" />}</span><span role="img" className={cx('mt-1 flex gap-[3px]', i && 'justify-end')} aria-label={t('{n} timeouts', { n: v.side[i].to })}>{[0, 1, 2].map((n) => <span key={n} className={cx('h-[4px] w-2.5 bg-current', n >= v.side[i].to && 'opacity-25')} />)}</span></div>
+      <span data-testid={`score${i}`} className={cx('num font-head text-[clamp(1.8rem,10vw,2.700rem)] font-extrabold leading-none', i ? 'me-auto' : 'ms-auto')}>{v.side[i].score}</span>
     </div>
   );
   return (
     <header className="sticky top-0 z-20 bg-bg pt-safe" dir="ltr">
-      <div className="flex items-stretch">{half(0, a, sa)}<div className="num grid w-[74px] shrink-0 place-content-center bg-panel text-center leading-tight"><b className="font-head text-[1.1rem]">{v.phase === 'over' ? t('Final') : v.phase === 'half' ? t('Half') : qtr(v)}</b>{v.phase !== 'over' && v.phase !== 'half' && <span className="font-head text-[1.25rem] font-bold">{clockStr(v.clock)}</span>}</div>{half(1, b, sb)}</div>
+      <div className="flex items-stretch">{half(0, a, sa)}<div className="num grid w-[68px] shrink-0 place-content-center bg-panel text-center leading-tight"><b className="font-head text-[1.1rem]">{v.phase === 'over' ? t('Final') : v.phase === 'half' ? t('Half') : qtr(v)}</b>{v.phase !== 'over' && v.phase !== 'half' && <span className="font-head text-[1.25rem] font-bold">{clockStr(v.clock)}</span>}</div>{half(1, b, sb)}</div>
       <Field ball={v.ball} dist={v.dist} down={v.down} poss={v.poss} start={v.drive.start} away={a} home={b} play={play} />
       <p className="num flex min-h-[32px] items-center justify-between bg-panel px-3 text-sm"><b className={cx('font-head text-[1.1rem]', v.down === 4 && play && 'text-warn')}>{play ? t('{d} & {y} at {p}', { d: ord(v.down), y: v.ball + v.dist >= 100 ? t('goal') : v.dist, p: v.yl }) : v.phase === 'pat' ? t('Extra point try') : v.phase === 'kick' ? t('Kick-off') : ''}</b><span className="text-dim">{play && t('{n} plays, {y} yards', { n: v.drive.plays, y: Math.round(v.drive.yards) })}</span></p>
     </header>
@@ -137,7 +137,7 @@ function WinBar({ v }: { v: LV }): JSX.Element {
   const pts = v.wps.length > 1 ? v.wps.map((y, i) => `${(i / (v.wps.length - 1)) * 100},${30 - y * 30}`).join(' ') : '';
   return (
     <div className="mb-3 flex items-center gap-3 rounded-md bg-panel px-3 py-1.5 text-sm">
-      <span className="flex items-center"><b data-testid="wp" className="num font-head text-[1.3rem]">{pct(v.wp)}</b><span className="ms-1.5 text-dim">{t('to win')}</span><Help k="wp" className="!h-8" /></span>
+      <span className="flex items-center"><b data-testid="wp" className="num font-head text-[1.3rem]">{pct(v.wp)}</b><span className="ms-1.5 text-dim">{t('to win')}</span><Help k="wp" className="-my-2" /></span>
       <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="h-8 min-w-0 flex-1" aria-hidden><line x1="0" x2="100" y1="15" y2="15" stroke="rgb(var(--line))" vectorEffect="non-scaling-stroke" /><polyline points={pts} fill="none" stroke="rgb(var(--accent))" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
     </div>
   );
@@ -193,7 +193,7 @@ function Defense({ v, go: call, coord }: { v: LV; go: (d: DefCall) => void; coor
         <Seg label={t('Package')} v={d.pkg} on={(pkg) => up({ pkg })} opts={(Object.keys(PKG) as Pkg[]).map((k) => ({ v: k, label: t(PKG[k]) }))} />
         <Seg label={t('Coverage')} v={d.shell} on={(shell) => up({ shell: shell as DefCall['shell'] })} opts={[0, 1, 2, 3, 4].map((x) => ({ v: x, label: t('Cover {n}', { n: x }) }))} />
         <Seg label={t('Focus')} v={d.focus} on={(focus) => up({ focus })} opts={[{ v: 'run', label: t('Stop the run') }, { v: 'normal', label: t('Normal') }, { v: 'prevent', label: t('No big play') }]} />
-        <div className="grid grid-cols-2 gap-4 px-1"><Toggle label={t('Blitz')} on={d.blitz} set={(blitz) => up({ blitz })} /><Toggle label={t('Man coverage')} on={d.man} set={(man) => up({ man })} /></div>
+        <div className="grid grid-cols-[2fr_3fr] gap-4 px-1"><Toggle label={t('Blitz')} on={d.blitz} set={(blitz) => up({ blitz })} /><Toggle label={t('Man cover')} on={d.man} set={(man) => up({ man })} /></div>
       </div>
     </div>
   );

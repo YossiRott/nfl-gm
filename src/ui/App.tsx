@@ -72,7 +72,7 @@ function Body({ path, children, bare }: { path: string; children: React.ReactNod
     const id = setTimeout(() => (el.scrollTop = y), 120);
     return () => clearTimeout(id);
   }, [path]);
-  return <main id="scroll" ref={ref} className={cx('scroll min-h-0 flex-1', bare ? '' : 'px-3 pb-6 pt-3')}>{children}</main>;
+  return <main id="scroll" ref={ref} tabIndex={0} className={cx('scroll min-h-0 flex-1', bare ? '' : 'px-3 pb-6 pt-3')}>{children}</main>;
 }
 /** The header is a broadcast score bug: a team-coloured slab with logo and record, then the state of the season. */
 function Top({ title, root, help, tab, started }: { title: string; root: boolean; help?: string; tab: Tab; started: boolean }): JSX.Element {

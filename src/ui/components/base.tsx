@@ -53,7 +53,7 @@ export function Card({ title, right, help, children, flush, className, id }: { t
 }
 /** "?" button that opens an explanation from the glossary. */
 export const Help = ({ k, className }: { k: string; className?: string }): JSX.Element => (
-  <button type="button" aria-label={t('What is this?')} onClick={(e) => { e.stopPropagation(); useApp.getState().setHelp(k); }} className={cx('press grid h-11 w-9 shrink-0 place-items-center text-faint', className)}>
+  <button type="button" aria-label={t('What is this?')} onClick={(e) => { e.stopPropagation(); useApp.getState().setHelp(k); }} className={cx('press grid h-[44px] w-[44px] shrink-0 place-items-center text-faint', className)}>
     <CircleHelp size={17} aria-hidden />
   </button>
 );
@@ -73,7 +73,7 @@ export function Row({ onClick, to, children, right, className, chev = true }: { 
 }
 export const KV = ({ k, v, help, tone }: { k: ReactNode; v: ReactNode; help?: string; tone?: Tone }): JSX.Element => (
   <div className="flex min-h-[34px] items-center justify-between gap-3 text-sm">
-    <span className="flex items-center text-dim">{k}{help && <Help k={help} className="!h-8" />}</span>
+    <span className="flex items-center text-dim">{k}{help && <Help k={help} className="-my-2" />}</span>
     <span className={cx('num text-end font-semibold', tone && TONE[tone])}>{v}</span>
   </div>
 );
@@ -106,7 +106,7 @@ export function Tabs<T extends string | number>({ opts, v, on, className, label 
 /** Segmented choice for settings and filters. */
 export function Seg<T extends string | number>({ opts, v, on, label, wrap }: { opts: Opt<T>[]; v: T; on: (v: T) => void; label?: string; wrap?: boolean }): JSX.Element {
   return (
-    <div role="radiogroup" aria-label={label} className={cx('flex gap-1 rounded-md bg-raised p-1', wrap && 'flex-wrap')}>
+    <div role="radiogroup" aria-label={label} className={cx('flex gap-1 rounded-md bg-raised p-1', (wrap || opts.length > 4) && 'flex-wrap')}>
       {opts.map((o) => (
         <button key={o.v} type="button" role="radio" aria-checked={o.v === v} onClick={() => { tap(); on(o.v); }}
           className={cx('press min-h-[44px] flex-1 rounded px-2 text-sm font-semibold leading-tight', o.v === v ? 'bg-fill text-onfill' : 'text-dim')}>
@@ -139,8 +139,8 @@ export function Chips<T extends string | number>({ opts, v, on, label }: { opts:
 export function Toggle({ on, set, label, sub, help, disabled }: { on: boolean; set: (v: boolean) => void; label: string; sub?: string; help?: string; disabled?: boolean }): JSX.Element {
   return (
     <div className="flex items-center">
-      <button type="button" role="switch" aria-checked={on} disabled={disabled} onClick={() => { tap(); set(!on); }} className="press flex min-h-[48px] flex-1 items-center gap-3 text-start disabled:opacity-50">
-        <span className="min-w-0 flex-1"><span className="block text-[0.95rem] font-medium">{label}</span>{sub && <span className="block text-[0.82rem] text-dim">{sub}</span>}</span>
+      <button type="button" role="switch" aria-checked={on} disabled={disabled} onClick={() => { tap(); set(!on); }} className="press flex min-h-[48px] min-w-0 flex-1 items-center gap-3 text-start disabled:opacity-50">
+        <span className="min-w-0 flex-1 break-words"><span className="block text-[0.95rem] font-medium">{label}</span>{sub && <span className="block text-[0.82rem] text-dim">{sub}</span>}</span>
         <span className={cx('relative h-7 w-12 shrink-0 rounded-full border transition-colors', on ? 'border-accent bg-fill' : 'border-faint bg-raised')}>
           <span className={cx('absolute top-[3px] h-5 w-5 rounded-full transition-all', on ? 'start-[23px] bg-onfill' : 'start-[3px] bg-faint')} />
         </span>
@@ -159,7 +159,7 @@ export function Slider({ label, v, min = 0, max = 100, step = 1, show, on, help,
   };
   return (
     <div className="py-1.5">
-      <div className="flex items-center justify-between"><label htmlFor={id} className="flex items-center text-sm font-medium">{label}{help && <Help k={help} className="!h-8" />}</label><output className="num text-sm font-bold">{show ? show(x) : x}</output></div>
+      <div className="flex items-center justify-between"><label htmlFor={id} className="flex items-center text-sm font-medium">{label}{help && <Help k={help} className="-my-2" />}</label><output className="num text-sm font-bold">{show ? show(x) : x}</output></div>
       <input id={id} type="range" min={min} max={max} step={step} value={x} onChange={(e) => setX(Number(e.target.value))} onPointerUp={done} onTouchEnd={done} onKeyUp={done} onBlur={done} className="h-11 w-full" style={{ accentColor: 'rgb(var(--accent))' }} />
       {ends && <div className="-mt-1.5 flex justify-between text-[0.75rem] text-faint"><span>{ends[0]}</span><span>{ends[1]}</span></div>}
     </div>
@@ -172,7 +172,7 @@ export function Meter({ label, v, max = 100, text, help, tone, thin }: { label?:
   return (
     <div>
       {label !== undefined && (
-        <div className="flex min-h-[24px] items-center justify-between gap-2 text-sm"><span className="flex items-center text-dim">{label}{help && <Help k={help} className="!h-7" />}</span><span className="num font-bold">{text ?? Math.round(v)}</span></div>
+        <div className="flex min-h-[24px] items-center justify-between gap-2 text-sm"><span className="flex items-center text-dim">{label}{help && <Help k={help} className="-my-2" />}</span><span className="num font-bold">{text ?? Math.round(v)}</span></div>
       )}
       <div role="meter" aria-valuenow={Math.round(v)} aria-valuemin={0} aria-valuemax={max} aria-label={typeof label === 'string' ? label : t('Level')} className={cx('overflow-hidden rounded-sm bg-raised', thin ? 'h-1.5' : 'h-2')}>
         <div className={cx('h-full', tone ?? meterTone(pct))} style={{ width: `${pct}%` }} />

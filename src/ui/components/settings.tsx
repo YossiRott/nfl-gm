@@ -6,7 +6,7 @@ import { Help, Seg, Toggle } from './base';
 export const DIFFS = ['Rookie', 'Pro', 'All-Pro', 'Legend'];
 const FREQ = [{ v: 0, label: 'Off' }, { v: 0.5, label: 'Low' }, { v: 1, label: 'Normal' }, { v: 1.5, label: 'High' }];
 const Line = ({ label, help, children }: { label: string; help?: string; children: React.ReactNode }): JSX.Element => (
-  <div className="py-1.5"><div className="flex min-h-[32px] items-center text-sm font-medium">{label}{help && <Help k={help} className="!h-8" />}</div>{children}</div>
+  <div className="py-1.5"><div className="flex min-h-[32px] items-center text-sm font-medium">{label}{help && <Help k={help} className="-my-2" />}</div>{children}</div>
 );
 export function GameSettings({ s, set, locked }: { s: Settings; set: (x: Partial<Settings>) => void; locked?: boolean }): JSX.Element {
   const tr = (l: { v: number; label: string }[]): { v: number; label: string }[] => l.map((x) => ({ ...x, label: t(x.label) }));

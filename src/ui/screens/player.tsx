@@ -48,7 +48,7 @@ function Head({ v }: { v: Live }): JSX.Element {
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.6rem] font-extrabold leading-[1.02]">{p.name}</h2>
           <p className="mt-1 text-sm text-dim">{t('{p}, age {a}, {h}, {w} lb', { p: p.pos, a: p.age, h: inch(v.bio.ht), w: v.bio.wt })}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-sm">{tm ? <button type="button" className="press min-h-[28px]" onClick={() => go(`club/${p.tid}`)}><TeamName tid={p.tid} long size={20} /></button> : v.pro ? t('Draft prospect') : t('Free agent')}</p>
+          <p className="mt-0.5 flex items-center gap-1.5 text-sm">{tm ? <button type="button" className="press -my-2.5 min-h-[44px]" onClick={() => go(`club/${p.tid}`)}><TeamName tid={p.tid} long size={20} /></button> : v.pro ? t('Draft prospect') : t('Free agent')}</p>
           <Flags p={p} />
         </div>
         <div className="flex flex-col items-center gap-1"><Rating v={v.sc && !v.sc.exact ? `${v.sc.lo}-${v.sc.hi}` : p.ovr} size={v.sc && !v.sc.exact ? 'md' : 'lg'} />{!v.pro && <Delta d={p.d} />}</div>
