@@ -110,7 +110,7 @@ function ScoreBug({ v }: { v: LV }): JSX.Element {
   if (!a || !b) return <Loading />;
   const half = (i: 0 | 1, x: typeof a, s: React.CSSProperties): JSX.Element => (
     <div style={s} className={cx('flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5', i && 'flex-row-reverse')}>
-      <TeamBadge t={x} size={36} />
+      <TeamBadge t={x} size={36} className="on-slab" />
       <div className={cx('min-w-0 leading-none', i && 'text-right')}><span className="flex items-center gap-1 font-head text-[1.1rem] font-extrabold">{x.abbr}{v.poss === i && play && <span aria-label={t('has the ball')} className="inline-block h-2 w-3 rounded-full bg-current" />}</span><span className={cx('mt-1 flex gap-[3px]', i && 'justify-end')} aria-label={t('{n} timeouts', { n: v.side[i].to })}>{[0, 1, 2].map((n) => <span key={n} className={cx('h-[4px] w-2.5 bg-current', n >= v.side[i].to && 'opacity-25')} />)}</span></div>
       <span data-testid={`score${i}`} className={cx('num font-head text-[2.700rem] font-extrabold leading-none', i ? 'me-auto' : 'ms-auto')}>{v.side[i].score}</span>
     </div>

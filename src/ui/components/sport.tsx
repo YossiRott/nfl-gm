@@ -50,7 +50,7 @@ export const Avatar = memo(function Avatar({ tid, hs, size = 44, no }: { tid: nu
 
 export function Flags({ p }: { p: PRow }): JSX.Element | null {
   const f: JSX.Element[] = [];
-  if (p.inj) f.push(<span key="i" className="inline-flex items-center gap-0.5 text-bad"><Cross size={11} aria-hidden />{p.inj}{p.wks > 0 && ` ${t('{n} wk', { n: p.wks >= 40 ? t('season') : p.wks })}`}</span>);
+  if (p.inj) f.push(<span key="i" className="inline-flex items-center gap-0.5 text-bad"><Cross size={11} aria-hidden />{p.inj}{p.wks > 0 && ` ${p.wks >= 40 ? t('(season)') : t('{n} wk', { n: p.wks })}`}</span>);
   if (p.susp) f.push(<span key="s" className="inline-flex items-center gap-0.5 text-bad"><Ban size={11} aria-hidden />{t('Suspended {n}', { n: p.susp })}</span>);
   if (p.hold) f.push(<span key="h" className="inline-flex items-center gap-0.5 text-bad"><UserX size={11} aria-hidden />{t('Holdout')}</span>);
   if (p.req) f.push(<span key="r" className="inline-flex items-center gap-0.5 text-warn"><TrendingDown size={11} aria-hidden />{t('Wants a trade')}</span>);
@@ -62,7 +62,7 @@ export function Flags({ p }: { p: PRow }): JSX.Element | null {
 /** The standard player line. Tap opens the profile unless `onClick` is given. */
 export function PlayerRow({ p, right, sub, onClick, team, className, rating }: { p: PRow; right?: ReactNode; sub?: ReactNode; onClick?: () => void; team?: boolean; className?: string; rating?: ReactNode }): JSX.Element {
   return (
-    <button type="button" onClick={() => { tap(); if (onClick) onClick(); else go(`player/${p.id}`); }} className={cx('press flex min-h-[56px] w-full items-center gap-2.5 border-t border-line/60 px-3 py-1.5 text-start first:border-t-0', className)}>
+    <button type="button" data-pid={p.id} onClick={() => { tap(); if (onClick) onClick(); else go(`player/${p.id}`); }} className={cx('press flex min-h-[56px] w-full items-center gap-2.5 border-t border-line/60 px-3 py-1.5 text-start first:border-t-0', className)}>
       {rating ?? <Rating v={p.ovr} />}
       <span className="w-8 shrink-0 text-center font-head text-[1rem] font-bold text-dim">{p.pos}</span>
       <span className="min-w-0 flex-1">

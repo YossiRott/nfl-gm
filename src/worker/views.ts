@@ -262,7 +262,7 @@ export function depth(lg: League) {
     list: (tm.depth[s] ?? []).map((id) => findP(lg, id)).filter((p): p is Player => !!p).map((p): DepthP => ({ id: p.id, name: nameOf(p), pos: p.pos, r: Math.round(slotRating(p, s)), warn: depthWarn(p, tm), out: !canPlay(p), fat: Math.round(p.fat), no: p.no })),
     better: sug[s].slice(0, startersAt(s)).some((id) => !tm.depth[s].slice(0, startersAt(s)).includes(id)) ? shortName(findP(lg, sug[s].slice(0, startersAt(s)).find((id) => !tm.depth[s].slice(0, startersAt(s)).includes(id)))!) : null,
   }));
-  return { slots, packages: Object.entries(PACKAGES).map(([name, l]) => ({ name: t(name), slots: l })), bad: depthProblems(lg, tm), ask: lg.deleg.depth === 'ask' && !reviewed(lg, 'depth'), mode: lg.deleg.depth };
+  return { slots, packages: Object.entries(PACKAGES).map(([name, l]) => ({ name: t(name), slots: l })), bad: depthProblems(lg, tm).map((s) => t(SLOT_NAMES[s])), ask: lg.deleg.depth === 'ask' && !reviewed(lg, 'depth'), mode: lg.deleg.depth };
 }
 export function inactives(lg: League) {
   const tm = userTeam(lg);

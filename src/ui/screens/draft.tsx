@@ -122,7 +122,7 @@ function Room({ v }: { v: DV }): JSX.Element {
   return (
     <>
       <section className="mb-3 overflow-hidden rounded-lg bg-panel">
-        <div style={slab} className="flex items-center gap-3 px-3.5 py-3"><TeamBadge t={club} size={54} /><div className="leading-tight"><p className="font-head text-[1.5rem] font-extrabold">{mine ? t('You are on the clock') : t('{t} are on the clock', { t: club?.name })}</p><p className="num text-sm">{t('Round {r}, pick {n} of {m}', { r: v.clock?.r, n: v.clock?.n, m: v.total })}</p></div>{mine && clock && <Countdown key={v.clock!.id} done={() => void pick(0)} />}</div>
+        <div style={slab} className="flex items-center gap-3 px-3.5 py-3"><TeamBadge t={club} size={54} className="on-slab" /><div className="leading-tight"><p className="font-head text-[1.5rem] font-extrabold">{mine ? t('You are on the clock') : t('{t} are on the clock', { t: club?.name })}</p><p className="num text-sm">{t('Round {r}, pick {n} of {m}', { r: v.clock?.r, n: v.clock?.n, m: v.total })}</p></div>{mine && clock && <Countdown key={v.clock!.id} done={() => void pick(0)} />}</div>
         <div className="hscroll flex gap-1.5 p-2">{v.next.map((k) => <button key={k.id} type="button" disabled={k.tid === me} aria-label={t('Pick {n}', { n: k.n })} onClick={() => void act('tradeUp', k.id).then((r) => setUp({ n: k.n, from: k.tid, id: k.id, r: r.ok ? r.data : null }))} className={cx('press flex min-w-[50px] flex-col items-center rounded-md py-1 text-[0.74rem]', k.tid === me ? 'bg-fill text-onfill' : 'bg-raised')}><TeamName tid={k.tid} size={22} className="[&>span]:hidden" /><span className="num font-semibold">{k.n}</span></button>)}</div>
       </section>
       <div className="mb-3 grid grid-cols-2 gap-2">

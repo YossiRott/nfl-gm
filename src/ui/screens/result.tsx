@@ -57,7 +57,7 @@ function Final({ v }: { v: RV }): JSX.Element {
     <section className="mb-3 overflow-hidden rounded-lg bg-panel" dir="ltr">
       {[{ x: a, st: sa, i: 0 as const }, { x: b, st: sb, i: 1 as const }].map(({ x, st, i }) => (
         <button key={i} type="button" onClick={() => x && go(`club/${x.tid}`)} style={st} className={cx('press flex w-full items-center gap-3 px-3 py-2 text-left', s[i] < s[1 - i] && 'opacity-75')}>
-          <TeamBadge t={x} size={42} /><span className="min-w-0 flex-1 truncate font-head text-[1.5rem] font-extrabold">{x?.name}</span>
+          <TeamBadge t={x} size={42} className="on-slab" /><span className="min-w-0 flex-1 truncate font-head text-[1.5rem] font-extrabold">{x?.name}</span>
           <span className="num hidden gap-3 text-sm opacity-90 min-[360px]:flex">{v.res.box[i].q.map((n, k) => <span key={k} className="w-4 text-center">{n}</span>)}</span>
           <span className="num w-12 text-right font-head text-[2.200rem] font-extrabold leading-none">{s[i]}</span>
         </button>

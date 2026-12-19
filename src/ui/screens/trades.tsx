@@ -146,7 +146,7 @@ export function Finder({ a }: { a: string }): JSX.Element {
     <>
       <Card flush><PlayerRow p={p.row} team /></Card>
       {!h.trades && <Note tone="warn">{t('Trades are closed. They open again after the season.')}</Note>}
-      <div className="mb-3 flex gap-2"><Button full kind="main" icon={Find} busy={busy} disabled={!h.trades} onClick={() => void ask()}>{p.mine ? t('Shop him around the league') : t('Ask for their price')}</Button><Button full disabled={!h.trades} onClick={() => prepareTrade(p.mine ? (h.user ? 0 : 1) : p.row.tid, p.mine ? { players: [id], picks: [] } : none(), p.mine ? none() : { players: [id], picks: [] })}>{t('Build my own offer')}</Button></div>
+      <div className="mb-3 flex gap-2"><Button full kind="main" icon={Find} busy={busy} disabled={!h.trades} onClick={() => void ask()}>{p.mine ? t('Shop him around') : t('Ask for their price')}</Button><Button full disabled={!h.trades} onClick={() => prepareTrade(p.mine ? (h.user ? 0 : 1) : p.row.tid, p.mine ? { players: [id], picks: [] } : none(), p.mine ? none() : { players: [id], picks: [] })}>{t('Build my own offer')}</Button></div>
       {res && !res.length && <Card><Empty title={t('No takers')} text={t('His contract, age or position makes him hard to move right now.')} /></Card>}
       {res?.map((o) => <ShopRow key={o.tid} o={o} pid={id} />)}
       {price === null && <Card><Empty title={t('He is not for sale')} text={t('You do not have what they want, or they will not move him at all.')} /></Card>}

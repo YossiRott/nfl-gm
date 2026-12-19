@@ -132,7 +132,7 @@ export function blockers(lg: League): Blocker[] {
   const lim = lg.phase === 'PRE' && lg.week === -1 ? 90 : rosterLimit(lg);
   if (lg.live) out.push({ text: t('A game is in progress. Finish it first.'), link: 'live' });
   if (lg.cards.length) out.push({ text: t('{n} event needs your decision.', { n: lg.cards.length }), link: 'events' });
-  if (n > lim) out.push({ text: t('Roster has {n} players. The limit is {l}.', { n, l: lim }), link: 'roster' });
+  if (n > lim) out.push({ text: t('Roster has {n} players. The limit is {l}.', { n, l: lim }), link: 'cuts' });
   if (lg.phase === 'PRE' || lg.phase === 'REG' || lg.phase === 'PO') {
     if (n < 46) out.push({ text: t('Only {n} players on the active roster. You need at least 46.', { n }), link: 'free-agents' });
     const bad = depthProblems(lg, tm);

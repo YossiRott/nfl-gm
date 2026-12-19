@@ -41,7 +41,12 @@ export function DepthChart({ a }: { a: string }): JSX.Element {
   };
   return (
     <>
-      {v.bad.length > 0 && <Note tone="bad">{t('No healthy starter at: {s}', { s: v.bad.join(', ') })}</Note>}
+      {v.bad.length > 0 && (
+        <Card title={t('No healthy starter at: {s}', { s: v.bad.join(', ') })}>
+          <p className="mb-3 text-sm text-dim">{t('Use Auto-fill if somebody on the roster can step in, or bring in help.')}</p>
+          <div className="grid grid-cols-2 gap-2"><Button kind="main" onClick={() => void act('signNeeds').then((r) => r.ok && useApp.getState().toast(t('Help has arrived'), 'ok'))}>{t('Sign a replacement')}</Button><Button onClick={() => go('free-agents')}>{t('Free agents')}</Button></div>
+        </Card>
+      )}
       {v.mode === 'staff' && <Note>{t('The staff sets the depth chart every week. Change that under Delegation if you want to decide.')}</Note>}
       <div className="mb-3 flex gap-2"><Button full kind={v.ask ? 'main' : 'soft'} icon={Sparkles} onClick={() => void auto()}>{v.ask ? t('Use the staff suggestion') : t('Auto-fill')}</Button>{v.ask && <Button full onClick={() => void act('confirm', 'depth')}>{t('Keep mine')}</Button>}</div>
       <Tabs v={side} on={(x) => { setSide(x); setSel(null); }} opts={SIDES.map((x) => ({ v: x.v, label: t(x.label) }))} />

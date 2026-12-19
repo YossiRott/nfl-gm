@@ -42,11 +42,12 @@ export async function clear(page: Page): Promise<void> {
       await path(page, 'events');
       await page.locator('[data-opt="0"]').first().click();
       await page.waitForTimeout(150);
-    } else if (b === 'roster') await api('autoCuts');
+    } else if (b === 'cuts') await api('autoCuts');
     else if (b === 'depth' || b === 'free-agents') {
+      await api('signNeeds');
       await api('fillRoster');
       await api('autoDepth');
-    } else if (b === 'cap') await api('autoCuts');
+    } else if (b === 'cap') await api('capFix');
     else if (b === 'draft') await api('draftPick', 0);
     else if (b === 'live') await api('liveFinish');
     else if (b === 'career-end') await api('unretire');

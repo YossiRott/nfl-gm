@@ -1019,7 +1019,7 @@ export class Sim {
       const tackler = gain < room ? (chance(gs, 0.55) ? cv : pick(gs, [l.fs, l.ss, ...l.lb])) : null;
       return { ...none, kind: 'pass', gain, tgt: p, def: tackler, press: presser, fumble: gain < room && chance(gs, C.fumble * clamp(1 - (R(p, 'car') - 66) * 0.02, 0.4, 2)), oob: chance(gs, 0.2), air };
     }
-    const ipt = clamp(1 + (RD(cv, 'bsk') - 76) * 0.02 + (cover - open - 6) * 0.008 - (acc + clutch - 79) * 0.028 - (R(qb, 'awr') - 78) * 0.018 + (so.plan.aggr - 50) * 0.004, 0.3, 3);
+    const ipt = clamp(1 + (RD(cv, 'bsk') - 76) * 0.02 + (cover - open - 6) * 0.008 - (acc + clutch - 79) * 0.024 - (R(qb, 'awr') - 78) * 0.016 + (so.plan.aggr - 50) * 0.004, 0.5, 3);
     const ip = (C.int[t0] * ipt * (press ? C.pressInt : 0.92) * fx.int * (def.shell === 0 ? 0.8 : 1) * (hurry ? 1.12 : 1)) / clamp(1 - cp, 0.15, 1);
     if (chance(gs, clamp(ip * 0.92, 0.002, 0.45))) {
       const picker = chance(gs, 0.62) ? cv : pick(gs, [l.fs, l.ss, ...l.lb.slice(0, 2)]);

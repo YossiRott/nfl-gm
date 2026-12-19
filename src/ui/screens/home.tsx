@@ -26,7 +26,7 @@ export function Matchup({ g, children }: { g: NonNullable<HomeV['next']>; childr
       <div className="grid grid-cols-2" dir="ltr">
         {[{ x: a, s: sa }, { x: h, s: sh }].map(({ x, s }, i) => (
           <button key={i} type="button" onClick={() => x && go(`club/${x.tid}`)} style={s} className={cx('press flex items-center gap-2.5 px-3 py-3 leading-none', i ? 'flex-row-reverse text-right' : 'text-left')}>
-            <TeamBadge t={x} size={54} />
+            <TeamBadge t={x} size={54} className="on-slab" />
             <span className="min-w-0"><span className="block truncate font-head text-[1.4rem] font-extrabold">{x?.name}</span><span className="num mt-1 block text-sm font-semibold">{rec(x)}</span></span>
           </button>
         ))}

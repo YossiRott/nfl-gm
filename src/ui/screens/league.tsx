@@ -46,7 +46,8 @@ function Table({ tids, rows, me, seeds }: { tids: number[]; rows: Rows; me: numb
     ]} />
   );
 }
-export function Standings({ a }: { a: string }): JSX.Element {
+export const Standings = ({ a }: { a: string }): JSX.Element => <StandingsTabs key={a} a={a} />;
+function StandingsTabs({ a }: { a: string }): JSX.Element {
   const me = useApp((s) => s.head)!.user;
   const [tab, setTab] = useState(a === 'playoffs' ? 'po' : 'div');
   const [y, setY] = useState(0);

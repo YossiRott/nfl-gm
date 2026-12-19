@@ -58,7 +58,7 @@ function Head({ v }: { v: Live }): JSX.Element {
         <div className="rounded-md bg-raised py-1.5"><span className="block text-[0.76rem] text-dim">{t('Scheme fit')}</span><b className="num font-head text-xl leading-tight">{v.fit.scheme}</b></div>
         <div className="rounded-md bg-raised py-1.5"><span className="block text-[0.76rem] text-dim">{v.pro ? t('Rank') : t('Morale')}</span><b className="font-head text-xl leading-tight">{v.pro ? v.sc?.rank : moraleWord(p.mor)}</b></div>
       </div>
-      <p className="mt-2.5 text-sm text-dim">{[p.arch && t(p.arch), v.bio.col, v.bio.dr ? t('drafted {y}, round {r}, pick {p}', { y: v.bio.dr.y, r: v.bio.dr.r, p: v.bio.dr.p }) : !v.pro && t('undrafted'), v.pb ? t('{n} Pro Bowls', { n: v.pb }) : '', v.ap ? t('{n} All-Pro', { n: v.ap }) : ''].filter(Boolean).join(', ')}</p>
+      <p className="mt-2.5 text-sm text-dim">{[p.arch && t(p.arch), v.bio.col, v.bio.dr ? t('drafted {y}, round {r}, pick {p}', { y: v.bio.dr.y, r: v.bio.dr.r, p: v.bio.dr.p }) : !v.pro && t('undrafted'), v.pb ? (v.pb === 1 ? t('1 Pro Bowl') : t('{n} Pro Bowls', { n: v.pb })) : '', v.ap ? t('{n} All-Pro', { n: v.ap }) : ''].filter(Boolean).join(', ')}</p>
       {v.gen && <p className="mt-1 text-[0.78rem] text-faint">{t('Generated player')}</p>}
       {v.captain && <div className="mt-2"><Pill tone="info">{t('Team captain')}</Pill></div>}
     </section>

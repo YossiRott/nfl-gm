@@ -95,7 +95,7 @@ function Top({ title, root, help, tab, started }: { title: string; root: boolean
     <header className="shrink-0 bg-panel pt-safe">
       <div className="flex h-[52px] items-stretch">
         <div style={slab} className="slab flex items-center gap-2 pe-6 ps-3">
-          <TeamBadge t={me} size={34} />
+          <TeamBadge t={me} size={34} className="on-slab" />
           <span className="font-head leading-none"><span className="block text-[1.3rem] font-extrabold">{me.abbr}</span><span className="num text-[0.95rem] font-bold">{h.rec}</span></span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-center px-2 leading-tight">

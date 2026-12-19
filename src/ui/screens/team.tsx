@@ -96,7 +96,7 @@ const TIER = ['', 'Minor', 'Moderate', 'Serious', 'Severe', 'Career-threatening'
 export function Injuries(): JSX.Element {
   const v = useView('injuries');
   if (!v) return <Loading />;
-  const range = (e: [number, number]): string => (e[1] >= 40 ? t('Out for the season') : e[0] === e[1] ? t('About {n} weeks', { n: e[0] }) : t('{a} to {b} weeks', { a: e[0], b: e[1] }));
+  const range = (e: [number, number]): string => (e[1] >= 40 ? t('out for the season') : e[0] === e[1] ? (e[0] <= 1 ? t('about a week') : t('about {n} weeks', { n: e[0] })) : t('{a} to {b} weeks', { a: e[0], b: e[1] }));
   return (
     <>
       <p className="mb-3 text-sm text-dim">{v.md ? t('{n} runs the medical staff (rating {r}). Estimates get better with a better doctor.', { n: v.md, r: v.mdQ }) : t('You have no head of medical. Estimates are rough.')}{v.season && ` ${t('Injured reserve returns used: {a} of {b}.', { a: v.irUsed, b: v.irMax })}`}</p>

@@ -1,17 +1,17 @@
 /** Every decision the user can make. Each action mutates the league; broken rules throw a RuleError with readable text. */
 import type { ContractKind, DelegKey, DelegMode, DepthSlot, Facilities, GamePlan, League, Offer, Player, PlayType, Pos, PracticePlan, Settings, TradeSide } from './types';
 import { t } from '../i18n/en';
-import { absWeek, allOf, findP, getP, inSeason, nameOf, tx, userTeam } from '../engine/league/core';
+import { absWeek, allOf, findP, getP, inSeason, nameOf, rosterLimit, tx, userTeam } from '../engine/league/core';
 import { RuleError, activateIR, cutPlayer, elevate, placeIR, psEligible, signMinimum, toPracticeSquad } from '../engine/league/roster';
 import { advance, kickoff, playUserGame, simUntil } from '../engine/league/calendar';
-import { autoDepth, autoInactives, syncDepth } from '../engine/league/depth';
+import { autoDepth, autoInactives, depthProblems, syncDepth } from '../engine/league/depth';
 import { staffDepth, staffPlan, staffPractice } from '../engine/league/week';
 import { decideBattle, leavePup, placePup } from '../engine/league/camp';
 import { changePos, elevateWeek, fireStaff, hireStaffer, retireNumber, ringOfHonor, toggleCaptain } from '../engine/league/manage';
-import { contractEnd, restructure, vetMin } from '../engine/contracts/cap';
+import { capSheet, contractEnd, restructure, vetMin } from '../engine/contracts/cap';
 import { askPayCut, makeOffer, startNego } from '../engine/contracts/negotiate';
 import { applyTag, decideOption } from '../engine/ai/freeagency';
-import { cutDown, ensureCap, fillPracticeSquad, fillRoster } from '../engine/ai/roster';
+import { cutDown, emergency, ensureCap, fillPracticeSquad, fillRoster } from '../engine/ai/roster';
 import { executeTrade, priceFor, shopPlayer } from '../engine/ai/trades';
 import { autoChoice, fantasyAuto, fantasyPick, fantasySim, fantasyTurn, makePick, myTurn, simDraft, simToUser, tradeUpPrice } from '../engine/draft/draft';
 import { autoScout, boardOrder, interview, proDay, scoutPlayer, scoutRegion } from '../engine/draft/scouting';
@@ -65,10 +65,26 @@ export const ACTIONS = {
   },
   autoCuts: (lg: League) => {
     const tm = userTeam(lg);
-    cutDown(lg, tm, 53);
+    cutDown(lg, tm, inSeason(lg) || lg.phase === 'PRE' ? 53 : rosterLimit(lg));
     if (lg.set.capOn) ensureCap(lg, tm, 0);
     syncDepth(lg, tm);
     fillPracticeSquad(lg, tm);
+  },
+  /** Signs minimum players for every position without a healthy starter. */
+  signNeeds: (lg: League) => {
+    const tm = userTeam(lg);
+    emergency(lg, tm);
+    fillRoster(lg, tm, 46);
+    syncDepth(lg, tm);
+    if (depthProblems(lg, tm).length) tm.depth = autoDepth(lg, tm);
+    if (depthProblems(lg, tm).length) throw new RuleError(t('Nobody on the market can help right now. Move a player to that position on his profile.'));
+  },
+  /** The staff gets the team under the cap: restructures first, then cuts. Returns the new space. */
+  capFix: (lg: League) => {
+    const tm = userTeam(lg);
+    ensureCap(lg, tm, 0);
+    syncDepth(lg, tm);
+    return capSheet(lg, tm.tid).space;
   },
   fillRoster: (lg: League) => {
     fillRoster(lg, userTeam(lg), inSeason(lg) ? 53 : 70);
