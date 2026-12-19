@@ -8,60 +8,58 @@ Rule violations found by the audit (roster size, positions, cap, contracts, dupl
 
 | Season | Champion | Points/team | Team OVR best / worst | Best record | Worst record | Trades | Injuries 4+ wks | Suspensions | Blown 17+ leads | Cocky drives/game | Min cap space | Players | Save |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026 | DET | 24.3 | 84.1 / 75.1 | BUF 13-4 | ARI 2-15 | 11 | 246 | 9 | 0 | 0.2 | $0.6M | 2691 | 5.6 MB |
-| 2027 | KC | 24.5 | 84.5 / 75.3 | DET 15-2 | ARI 2-15 | 11 | 327 | 10 | 1 | 0.13 | $0.0M | 2633 | 6.4 MB |
-| 2028 | PHI | 24.9 | 84.2 / 76.9 | CLE 14-3 | MIN 3-14 | 12 | 295 | 14 | 1 | 0.18 | $0.4M | 2671 | 6.8 MB |
-| 2029 | DET | 25.4 | 85.1 / 77.2 | CIN 13-4 | HOU 2-15 | 8 | 283 | 9 | 3 | 0.2 | $0.2M | 2668 | 7.1 MB |
-| 2030 | KC | 26 | 83.4 / 76.7 | KC 14-3 | SEA 1-16 | 10 | 300 | 9 | 0 | 0.19 | $0.0M | 2658 | 7.4 MB |
-| 2031 | DET | 24.7 | 83.9 / 77.8 | DET 14-3 | ARI 2-15 | 7 | 313 | 9 | 1 | 0.25 | $0.1M | 2614 | 7.7 MB |
-| 2032 | PIT | 25.3 | 84.6 / 77.2 | PIT 14-3 | SEA 4-13 | 8 | 319 | 10 | 0 | 0.29 | $0.2M | 2619 | 7.9 MB |
-| 2033 | IND | 25.9 | 84.4 / 76.8 | IND 15-2 | NYJ 3-12 | 6 | 300 | 18 | 2 | 0.3 | $0.0M | 2624 | 8.1 MB |
-| 2034 | TEN | 24.3 | 83 / 79.4 | NE 13-4 | NYG 2-15 | 8 | 295 | 15 | 1 | 0.29 | $0.1M | 2602 | 8.2 MB |
-| 2035 | CHI | 26.2 | 84.9 / 77.9 | MIA 13-4 | SEA 3-13 | 8 | 299 | 18 | 2 | 0.39 | $0.0M | 2599 | 8.4 MB |
-| 2036 | IND | 24.5 | 84.4 / 78 | MIN 13-4 | ARI 2-15 | 10 | 320 | 19 | 0 | 0.41 | $0.0M | 2562 | 8.4 MB |
-| 2037 | LV | 23.9 | 85 / 78.3 | LV 14-3 | PHI 3-14 | 12 | 320 | 7 | 0 | 0.44 | $0.0M | 2586 | 8.5 MB |
-| 2038 | NO | 23.7 | 84.6 / 78.7 | TEN 14-3 | SEA 4-13 | 12 | 295 | 11 | 1 | 0.47 | $0.0M | 2604 | 8.6 MB |
-| 2039 | NYG | 24.4 | 83.7 / 78.7 | HOU 15-2 | PHI 2-15 | 8 | 283 | 10 | 2 | 0.48 | $0.1M | 2583 | 8.7 MB |
-| 2040 | BAL | 23 | 84.8 / 77.9 | HOU 16-1 | TB 3-14 | 14 | 289 | 11 | 2 | 0.44 | $0.1M | 2576 | 8.7 MB |
-| 2041 | GB | 23.3 | 84.2 / 79.1 | BUF 13-4 | CIN 3-13 | 12 | 292 | 9 | 1 | 0.46 | $0.2M | 2565 | 8.7 MB |
-| 2042 | BAL | 23.1 | 83.5 / 79 | MIA 14-2 | NYJ 1-16 | 10 | 298 | 7 | 1 | 0.58 | $0.0M | 2570 | 8.7 MB |
-| 2043 | NYJ | 24.5 | 84.4 / 78.4 | NYG 14-3 | LA 3-14 | 10 | 274 | 19 | 3 | 0.39 | $0.1M | 2570 | 8.8 MB |
-| 2044 | BUF | 24.7 | 84.1 / 79.1 | TB 13-3 | DET 3-14 | 15 | 335 | 16 | 5 | 0.57 | $0.3M | 2605 | 8.9 MB |
-| 2045 | TB | 24 | 84.8 / 76 | HOU 14-3 | SF 3-14 | 13 | 279 | 11 | 0 | 0.35 | $0.0M | 2599 | 8.9 MB |
+| 2026 | SF | 23.5 | 82.9 / 75.3 | SF 15-2 | ARI 1-16 | 8 | 248 | 6 | 2 | 0.09 | $0.1M | 2703 | 5.5 MB |
+| 2027 | SF | 23.9 | 84.4 / 75.5 | SF 16-1 | PIT 1-16 | 7 | 314 | 8 | 0 | 0.13 | $0.1M | 2653 | 6.4 MB |
+| 2028 | BUF | 24.2 | 83.7 / 75.6 | NE 12-5 | HOU 1-16 | 11 | 301 | 10 | 0 | 0.2 | $0.1M | 2660 | 6.8 MB |
+| 2029 | DET | 24.1 | 84.3 / 76.3 | SF 14-3 | CAR 2-15 | 12 | 296 | 11 | 1 | 0.15 | $0.0M | 2667 | 7.1 MB |
+| 2030 | TEN | 24 | 83.5 / 75 | GB 14-3 | HOU 0-17 | 5 | 287 | 13 | 0 | 0.26 | $0.0M | 2657 | 7.4 MB |
+| 2031 | NO | 24.2 | 83.3 / 76.9 | LV 14-3 | HOU 3-14 | 5 | 280 | 10 | 1 | 0.15 | $0.1M | 2590 | 7.6 MB |
+| 2032 | SF | 24.7 | 82.7 / 77.6 | PIT 13-4 | DEN 4-12 | 6 | 300 | 13 | 1 | 0.18 | $0.1M | 2577 | 7.8 MB |
+| 2033 | MIN | 24.1 | 82.9 / 76.5 | IND 12-5 | SEA 2-15 | 8 | 280 | 13 | 2 | 0.24 | $0.0M | 2550 | 7.9 MB |
+| 2034 | LAC | 24 | 83.6 / 78.1 | CAR 12-4 | LA 3-14 | 9 | 274 | 14 | 0 | 0.27 | $0.1M | 2585 | 8.1 MB |
+| 2035 | CHI | 24.5 | 83.6 / 78.2 | NE 13-4 | TEN 3-13 | 7 | 307 | 17 | 1 | 0.32 | $0.0M | 2597 | 8.3 MB |
+| 2036 | DEN | 24.7 | 84.1 / 78.2 | JAX 13-4 | LAC 3-14 | 14 | 296 | 16 | 1 | 0.41 | $0.1M | 2637 | 8.5 MB |
+| 2037 | DET | 24.1 | 84.3 / 79.6 | BUF 14-3 | NYG 4-13 | 8 | 299 | 14 | 2 | 0.51 | $0.3M | 2634 | 8.6 MB |
+| 2038 | BUF | 24.1 | 84.8 / 79.4 | BUF 14-3 | DAL 3-14 | 7 | 294 | 20 | 0 | 0.47 | $0.0M | 2616 | 8.6 MB |
+| 2039 | BAL | 23.6 | 85.1 / 78.5 | BAL 13-3 | KC 0-17 | 10 | 286 | 11 | 0 | 0.46 | $0.0M | 2615 | 8.6 MB |
+| 2040 | BUF | 23.4 | 85.9 / 79.1 | TEN 14-3 | KC 1-14 | 17 | 293 | 9 | 0 | 0.54 | $0.0M | 2626 | 8.7 MB |
+| 2041 | GB | 24 | 85.9 / 78.5 | BAL 14-2 | DET 3-13 | 13 | 308 | 14 | 1 | 0.59 | $0.0M | 2618 | 8.8 MB |
+| 2042 | BUF | 24.1 | 86.3 / 78.5 | BUF 15-2 | PIT 3-12 | 10 | 310 | 19 | 0 | 0.49 | $0.1M | 2581 | 8.7 MB |
+| 2043 | NYJ | 23.4 | 85.9 / 80.1 | HOU 14-3 | WAS 4-12 | 16 | 298 | 13 | 1 | 0.45 | $0.1M | 2577 | 8.8 MB |
+| 2044 | BUF | 23.1 | 84.7 / 79 | ARI 13-4 | HOU 2-15 | 13 | 336 | 13 | 0 | 0.33 | $0.0M | 2602 | 8.9 MB |
+| 2045 | ARI | 23.6 | 84.5 / 78.6 | BUF 12-5 | NO 3-14 | 12 | 326 | 9 | 0 | 0.4 | $0.2M | 2599 | 8.9 MB |
 
 ## Averages
 
 | Metric | Value | Target |
 |---|---|---|
-| Points per team and game | 24.53 | 20-25 |
-| Team OVR spread (best - worst) | 6.60 | 6-13 |
-| Standard deviation of wins | 2.98 | 2.6-3.6 |
-| Trades per season | 10.3 | 10-40 |
+| Points per team and game | 23.97 | 20-25 |
+| Team OVR spread (best - worst) | 6.59 | 6-13 |
+| Standard deviation of wins | 2.79 | 2.6-3.6 |
+| Trades per season | 9.9 | 10-40 |
 | Injuries of 4+ weeks per team | 9.3 | 5-12 |
-| League suspensions per season | 12.1 | 5-30 |
-| Blown 17+ point fourth-quarter leads per season | 1.3 | 0-6 |
-| Complacent drives per game | 0.35 | 0.1-0.8 |
-| Players rated 90+ | 70 | 35-90 |
-| Players rated 95+ | 5 | 4-18 |
-| Mean starter OVR | 82.4 | 79-84 (best player at 15 positions) |
-| Home win % | 55.0 | 52-58 |
+| League suspensions per season | 12.7 | 5-30 |
+| Blown 17+ point fourth-quarter leads per season | 0.7 | 0-6 |
+| Complacent drives per game | 0.33 | 0.1-0.8 |
+| Players rated 90+ | 76 | 35-90 |
+| Players rated 95+ | 6 | 4-18 |
+| Mean starter OVR | 82.5 | 79-84 (best player at 15 positions) |
+| Home win % | 56.0 | 52-58 |
 
 ## Titles
 
-- DET: 3
-- KC: 2
-- IND: 2
-- BAL: 2
-- PHI: 1
-- PIT: 1
+- BUF: 5
+- SF: 3
+- DET: 2
 - TEN: 1
-- CHI: 1
-- LV: 1
 - NO: 1
-- NYG: 1
+- MIN: 1
+- LAC: 1
+- CHI: 1
+- DEN: 1
+- BAL: 1
 - GB: 1
 - NYJ: 1
-- BUF: 1
-- TB: 1
+- ARI: 1
 
-15 different champions. Teams that never reached the playoffs: none. Most playoff trips: BUF 15, SF 14, DAL 13, NE 13, CHI 12.
+13 different champions. Teams that never reached the playoffs: none. Most playoff trips: JAX 15, SF 15, BUF 15, DET 14, BAL 13.

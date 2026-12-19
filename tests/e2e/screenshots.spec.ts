@@ -18,7 +18,7 @@ for (const theme of ['dark', 'light'] as const) test(`screenshots ${theme}`, asy
     await page.screenshot({ path: `${dir}/${String(++n).padStart(2, '0')}-${name}.jpg`, type: 'jpeg', quality: 78, scale: 'css' });
   };
   const at = async (p: string, name = p.replace(/\//g, '-')): Promise<void> => { await path(page, p); await shot(name); };
-  const until = async (ph: string, wk = 0): Promise<void> => {
+  const until = async (ph: string, wk = -9): Promise<void> => {
     for (let i = 0; i < 150; i++) {
       await clear(page);
       const h = await head(page);
@@ -79,8 +79,12 @@ for (const theme of ['dark', 'light'] as const) test(`screenshots ${theme}`, asy
   await at('free-agents', 'free-agency');
   await until('DRAFT');
   for (const x of ['draft/room', 'draft/mock', 'draft/board']) await at(x);
+  await until('CAMP');
+  await act(page, 'advance');
+  await act(page, 'advance');
+  await at('camp');
   await until('PRE');
-  for (const x of ['camp', 'cuts']) await at(x);
+  await at('cuts');
   await act(page, 'retire');
   await at('career-end');
   done();

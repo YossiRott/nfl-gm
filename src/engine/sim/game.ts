@@ -953,7 +953,7 @@ export class Sim {
     let presser: Player | null = null;
     if (press) {
       const rushers = def.blitz ? [...l.dl, l.lb[0], l.lb[1], ...(chance(gs, 0.3) ? [l.ss] : [])] : [...l.dl, l.lb[0], l.lb[1]];
-      presser = weighted(gs, rushers.filter(Boolean), (p) => (def.blitz || /^(DE|DT)$/.test(p.pos) ? 1 : 0.22) * Math.pow(Math.max(8, RD(p, 'prs') - 38 + (p.pos === 'DE' ? 16 : p.pos === 'DT' ? 0 : 14)), 1.25));
+      presser = weighted(gs, rushers.filter(Boolean), (p) => (def.blitz || /^(DE|DT)$/.test(p.pos) ? 1 : 0.32) * Math.pow(Math.max(8, RD(p, 'prs') - 15 + (p.pos === 'DE' ? 16 : p.pos === 'DT' ? 0 : 14)), 1.1));
       const mob = (R(qb, 'pkt') - 78) * C.sackPt + (R(qb, 'spd') - 76) * 0.002;
       if (chance(gs, clamp(C.sack + (type === 'deep' ? 0.05 : type === 'quick' || type === 'screen' ? -0.07 : 0) - mob + (RD(presser, 'prs') - 80) * 0.002, 0.04, 0.5))) {
         const fumble = chance(gs, C.sackFumble * clamp(1 - (R(qb, 'car') - 66) * 0.015, 0.5, 1.6));
@@ -971,7 +971,7 @@ export class Sim {
     const T: { p: Player; w: number; cov: Player }[] = [];
     const shadow = gs.side[d].plan.shadow;
     const add = (p: Player | undefined | null, w: number, cov: Player): void => {
-      if (p) T.push({ p, w: w * (so.plan.feature === p.id ? 1.35 : 1) * Math.pow(Math.max(0.3, (R(p, 'rte') + R(p, 'cth') - 100) / 60), 0.3), cov });
+      if (p) T.push({ p, w: w * (so.plan.feature === p.id ? 1.35 : 1) * Math.pow(Math.max(0.3, (R(p, 'rte') + R(p, 'cth') - 100) / 60), 0.22), cov });
     };
     const deepish = type === 'deep' || type === 'trick';
     if (type === 'screen') {
@@ -1004,7 +1004,7 @@ export class Sim {
     if (def.blitz) cp += D.blitzComp[t0];
     cp += (off.form === 'empty' ? 0.02 : 0) - (protect - 0.35) * 0.05;
     if (type === 'pa') cp += (so.plan.run - 45) * 0.0007 + (off.form === 'under' ? 0.015 : 0) - (gs.down === 3 && gs.dist > 7 ? 0.06 : 0);
-    if (room <= 20) cp -= room <= 10 ? 0.165 : 0.075;
+    if (room <= 20) cp -= room <= 10 ? 0.2 : 0.095;
     if (hurry) cp -= 0.01;
     cp = clamp(cp, 0.08, 0.95);
     const dropP = C.drop * clamp(1 - (R(p, 'cth') - 78) * 0.035, 0.3, 2.5) * fx.drop * (wet ? 1.3 : 1);
