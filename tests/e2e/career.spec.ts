@@ -70,7 +70,7 @@ test('a full career year, played through the interface', async ({ page }) => {
   });
   await test.step('season, playoffs and awards', async () => {
     await until(page, (h) => h.phase === 'PO');
-    await path(page, 'playoffs');
+    await path(page, 'standings/playoffs');
     await expect(page.locator('main')).toContainText(/Wild card|Wild Card/i);
     await until(page, (h) => h.phase === 'END');
     await path(page, 'season-review');

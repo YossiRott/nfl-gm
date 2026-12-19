@@ -174,7 +174,7 @@ export const EVENTS: EventDef[] = [
     ],
   },
   {
-    id: 'role', cat: 'contract', cool: 14, ph: 'season', w: 1.4, title: '{n} wants to play more', text: '{n} knocks on your door. "I did not come here to watch," he says.', who: (lg, r) => { const s = starter(lg); return choose(lg, act(r), (p) => (!s.has(p.id) && !p.inj && p.ovr >= 72 ? (p.ovr - 70) * (p.per.ego / 45) : 0)); },
+    id: 'role', cat: 'contract', cool: 14, ph: 'season', w: 1.4, title: '{n} wants to play more', text: '{n} knocks on your door. "I did not come here to watch," he says.', who: (lg, r) => { const s = starter(lg); return choose(lg, act(r), (p) => (!s.has(p.id) && !p.inj && !p.susp && p.ovr >= 72 ? (p.ovr - 70) * (p.per.ego / 45) : 0)); },
     choices: [
       { label: 'Promise him a starting spot', hint: 'Keep it within 2 weeks or lose him', res: 'He leaves with a bounce in his step.', fx: [['promise', 'play', 2], ['mor', 12]] },
       { label: 'Tell him to earn it in practice', hint: 'Depends on his work ethic', out: [{ w: 0.55, text: 'He answers with the best week of practice in his life.', fx: [['ovr', 0.6], ['mor', 2]] }, { w: 0.45, text: 'He sulks.', fx: [['mor', -8]] }] },

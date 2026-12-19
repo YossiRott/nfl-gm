@@ -116,12 +116,20 @@ export function Seg<T extends string | number>({ opts, v, on, label, wrap }: { o
     </div>
   );
 }
+/** Brings the selected chip into view once, when the row appears. */
+const seen = (e: HTMLElement | null): void => {
+  const box = e?.parentElement;
+  if (e && box && !box.dataset.seen) {
+    box.dataset.seen = '1';
+    box.scrollLeft = e.offsetLeft - (box.clientWidth - e.clientWidth) / 2;
+  }
+};
 export function Chips<T extends string | number>({ opts, v, on, label }: { opts: Opt<T>[]; v: T; on: (v: T) => void; label?: string }): JSX.Element {
   return (
     <div role="radiogroup" aria-label={label} className="hscroll -mx-3 mb-3 flex gap-1.5 px-3">
       {opts.map((o) => (
         <button key={o.v} type="button" role="radio" aria-checked={o.v === v} onClick={() => { tap(); on(o.v); }}
-          className={cx('press min-h-[44px] min-w-[44px] shrink-0 rounded-md px-3 text-sm font-semibold', o.v === v ? 'bg-fill text-onfill' : 'bg-panel text-dim')}>
+          ref={o.v === v ? seen : undefined} className={cx('press min-h-[44px] min-w-[44px] shrink-0 rounded-md px-3 text-sm font-semibold', o.v === v ? 'bg-fill text-onfill' : 'bg-panel text-dim')}>
           {o.label}
         </button>
       ))}

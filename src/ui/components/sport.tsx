@@ -16,7 +16,7 @@ export const TeamBadge = memo(function TeamBadge({ t: tm, size = 32, className }
   const [bad, setBad] = useState(() => !tm || missing.has(tm.abbr));
   if (!tm) return <span style={{ width: size, height: size }} className={cx('inline-grid shrink-0 place-items-center rounded-full bg-raised text-[0.6rem] text-dim', className)}>{'–'}</span>;
   if (bad || missing.has(tm.abbr)) return <span role="img" aria-label={`${tm.city} ${tm.name}`} style={{ width: size, height: size, background: tm.c1, color: onColor(tm.c1), boxShadow: `inset 0 0 0 2px ${tm.c2}`, fontSize: size * 0.34 }} className={cx('inline-grid shrink-0 place-items-center rounded-full font-head font-extrabold', className)}>{tm.abbr}</span>;
-  return <img src={`./logos/${tm.abbr}.png`} alt={`${tm.city} ${tm.name}`} width={size} height={size} loading="lazy" draggable={false} onError={() => { missing.add(tm.abbr); setBad(true); }} className={cx('shrink-0 object-contain', lum(rgb(tm.c1)) < 0.06 && 'rim', className)} style={{ width: size, height: size }} />;
+  return <img src={`./logos/${tm.abbr}.png`} alt={`${tm.city} ${tm.name}`} width={size} height={size} loading="lazy" draggable={false} onError={() => { missing.add(tm.abbr); setBad(true); }} className={cx('shrink-0 object-contain', lum(rgb(tm.c1)) < 0.1 && 'rim', className)} style={{ width: size, height: size }} />;
 });
 export const useTeam = (tid: number): TLite | undefined => useTeams()[tid];
 export const TeamName = ({ tid, size = 22, long, className }: { tid: number; size?: number; long?: boolean; className?: string }): JSX.Element => {
@@ -140,7 +140,7 @@ export function StatTable<T>({ rows, cols, keyOf, onRow, sort, mark }: { rows: T
         <tbody>
           {list.map((r) => (
             <tr key={keyOf(r)} onClick={onRow && (() => { tap(); onRow(r); })} className={cx('border-b border-line/50 last:border-0', onRow && 'press cursor-pointer', mark?.(r) && 'font-bold text-accent')}>
-              {cols.map((x, i) => <td key={x.k} className={cx('h-11 whitespace-nowrap px-2', i === 0 ? 'sticky start-0 bg-panel ps-3 text-start' : 'text-end')}>{x.v(r)}</td>)}
+              {cols.map((x, i) => <td key={x.k} className={cx('h-11 whitespace-nowrap px-2', i === 0 ? 'sticky start-0 min-w-[84px] bg-panel ps-3 text-start' : 'text-end')}>{x.v(r)}</td>)}
             </tr>
           ))}
         </tbody>

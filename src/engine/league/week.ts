@@ -81,7 +81,7 @@ export function updateChem(lg: League, tm: Team): void {
 /** Morale effects that do not come from the game itself. */
 export function weeklyMorale(lg: League, tm: Team): void {
   for (const p of allOf(lg, tm.tid)) {
-    if (p.promise && lg.season * 100 + lg.week >= p.promise.y * 100 + p.promise.w) {
+    if (p.promise && !p.susp && !p.inj && lg.season * 100 + lg.week >= p.promise.y * 100 + p.promise.w) {
       const kept = p.promise.kind === 'contract' ? (p.ct?.signed ?? 0) >= p.promise.y && p.ct!.yrs[p.ct!.yrs.length - 1].y > lg.season : Object.entries(tm.depth).some(([s, l]) => l.slice(0, s === 'WR' || s === 'LB' ? 3 : s === 'CB' || s === 'DE' || s === 'DT' ? 2 : 1).includes(p.id));
       if (!kept) {
         morale(p, -16);

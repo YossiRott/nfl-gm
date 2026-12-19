@@ -159,7 +159,7 @@ export function home(lg: League) {
 }
 const newsRow = (n: League['news'][number]) => ({ id: n.id, y: n.y, w: n.w, when: n.ph === 'REG' || n.ph === 'PRE' || n.ph === 'PO' ? `${weekName(n.w)}, ${n.y}` : `${t(PHASE_NAMES[n.ph])} ${n.y}`, t: n.t, kind: n.kind, pid: n.pid, tid: n.tid, gid: n.gid, big: !!n.big });
 export const news = (lg: League, kind = 'all') => lg.news.filter((n) => kind === 'all' || (kind === 'mine' ? n.tid === lg.user : kind === 'big' ? n.big : n.kind === kind)).map(newsRow);
-export const transactions = (lg: League, tid: number) => lg.tx.filter((x) => tid < 0 || x.tid === tid).slice(0, 400).map((x, i) => ({ id: i, when: x.ph === 'REG' || x.ph === 'PRE' || x.ph === 'PO' ? `${weekName(x.w)}, ${x.y}` : `${t(PHASE_NAMES[x.ph])} ${x.y}`, t: x.t, pid: x.pid, kind: x.kind, tid: x.tid }));
+export const transactions = (lg: League, tid: number) => lg.tx.filter((x, i) => (tid < 0 ? i === 0 || lg.tx[i - 1].t !== x.t : x.tid === tid)).slice(0, 400).map((x, i) => ({ id: i, when: x.ph === 'REG' || x.ph === 'PRE' || x.ph === 'PO' ? `${weekName(x.w)}, ${x.y}` : `${t(PHASE_NAMES[x.ph])} ${x.y}`, t: x.t, pid: x.pid, kind: x.kind, tid: x.tid }));
 export const inbox = (lg: League) => lg.inbox.map((m) => ({ ...m, when: m.w ? `${weekName(m.w)}, ${m.y}` : String(m.y) }));
 export const events = (lg: League) => lg.cards.map((c) => ({ ...c, who: c.pid !== undefined && findP(lg, c.pid) ? prow(lg, findP(lg, c.pid)!) : null }));
 
@@ -486,7 +486,7 @@ export function awards(lg: League, y: number) {
 export const hof = (lg: League) => ({ in: lg.hist.retired.filter((r) => r.hof).sort((a, b) => b.hof! - a.hof! || b.score - a.score), next: lg.hist.retired.filter((r) => !r.hof && r.score >= 40).sort((a, b) => b.score - a.score).slice(0, 15), season: lg.season });
 export function legacy(lg: League) {
   const tm = userTeam(lg);
-  return { hist: tm.hist, titles: tm.titles, ring: lg.hist.retired.filter((r) => tm.ring.includes(r.id)), retNo: tm.retNo, cand: lg.hist.retired.filter((r) => r.tid === tm.tid && !tm.ring.includes(r.id)).sort((a, b) => b.score - a.score).slice(0, 12), used: lg.flags.ringY === lg.season, coach: lg.coach.timeline };
+  return { hist: tm.hist, titles: lg.hist.champs.filter((c) => c.w.endsWith(` ${tm.name}`)).map((c) => c.y), ring: lg.hist.retired.filter((r) => tm.ring.includes(r.id)), retNo: tm.retNo, cand: lg.hist.retired.filter((r) => r.tid === tm.tid && !tm.ring.includes(r.id)).sort((a, b) => b.score - a.score).slice(0, 12), used: lg.flags.ringY === lg.season, coach: lg.coach.timeline };
 }
 
 // ------------------------------------------------------------------ office: money

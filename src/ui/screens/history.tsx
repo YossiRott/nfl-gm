@@ -27,7 +27,7 @@ export function Records(): JSX.Element {
   return (
     <>
       <div className="mb-3 space-y-2"><Seg label={t('Whose records')} v={own} on={setOwn} opts={[{ v: 0, label: t('League') }, { v: 1, label: t('Franchise') }]} /><Seg label={t('Span')} v={scope} on={setScope} opts={[{ v: 'game', label: t('Game') }, { v: 'season', label: t('Season') }, { v: 'career', label: t('Career') }]} /></div>
-      <Card flush>{v.length ? v.map((r, i) => <Row key={i} to={r.now && r.pid ? `player/${r.pid}` : undefined} right={<span className="num font-head text-[1.4rem] font-extrabold">{r.v.toLocaleString('en-US')}</span>}><span className="text-sm text-dim">{r.what}</span><b className="block text-[0.95rem] leading-tight">{r.name}</b><span className="num text-[0.78rem] text-faint">{r.y}</span></Row>) : <Empty icon={BookMarked} title={t('No records yet')} text={t('Play some games to fill the book.')} />}</Card>
+      <Card flush>{v.length ? v.map((r, i) => <Row key={i} to={r.now && r.pid ? `player/${r.pid}` : undefined} right={<span className="num font-head text-[1.4rem] font-extrabold">{r.v.toLocaleString('en-US')}</span>}><span className="block text-sm text-dim first-letter:uppercase">{r.what}</span><b className="block text-[0.95rem] leading-tight">{r.name}</b><span className="num text-[0.78rem] text-faint">{r.y}</span></Row>) : <Empty icon={BookMarked} title={t('No records yet')} text={t('Play some games to fill the book.')} />}</Card>
     </>
   );
 }
@@ -62,7 +62,7 @@ export function Legacy(): JSX.Element {
   const done = (id: number): boolean => v.ring.some((r) => r.id === id);
   return (
     <>
-      <Card title={t('Titles')}>{v.titles.length ? <p className="flex flex-wrap gap-2">{v.titles.map((y) => <Pill key={y} tone="warn"><Trophy size={12} aria-hidden />{y}</Pill>)}</p> : <p className="text-sm text-dim">{t('This franchise is still waiting for its first title.')}</p>}</Card>
+      <Card title={t('Titles')}>{v.titles.length ? <p className="flex flex-wrap gap-2">{v.titles.map((y) => <Pill key={y} tone="warn"><Trophy size={12} aria-hidden />{y}</Pill>)}</p> : <p className="text-sm text-dim">{t('No title since 1999. Time to change that.')}</p>}</Card>
       <Card title={t('Ring of honor')} flush>
         {v.ring.map((r) => {
           const no = v.retNo.find((x) => x.pid === r.id);

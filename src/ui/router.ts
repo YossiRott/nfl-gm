@@ -1,11 +1,18 @@
 /** Tiny hash router. The hash is the screen path, so the app works from any folder and fully offline. */
 import { useSyncExternalStore } from 'react';
+import { useApp } from '@/store/app';
 
 const read = (): string => decodeURI(location.hash.replace(/^#\/?/, ''));
 const sub = (f: () => void): (() => void) => {
   addEventListener('hashchange', f);
   return () => removeEventListener('hashchange', f);
 };
+/** Changing the screen always closes help and confirmation sheets. */
+addEventListener('hashchange', () => {
+  const a = useApp.getState();
+  if (a.help) a.setHelp(null);
+  a.ask?.done(false);
+});
 export const usePath = (): string => useSyncExternalStore(sub, read);
 let depth = 0;
 const tops = new Map<string, number>();

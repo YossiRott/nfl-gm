@@ -2,6 +2,7 @@ import { test } from '@playwright/test';
 import { clear, newCareer, path, watch } from './util';
 test('quick look', async ({ page }) => {
   test.skip(!process.env.LOOK);
+  test.setTimeout(600000);
   const done = watch(page);
   await page.goto('./');
   await page.waitForTimeout(800);
@@ -14,6 +15,14 @@ test('quick look', async ({ page }) => {
   if (process.env.PRE) for (const c of process.env.PRE.split(';')) {
     const [n, ...a] = c.split(' ');
     await api(n, ...a.map((x) => JSON.parse(x) as unknown));
+    await clear(page);
+  }
+  // UNTIL=PHASE:week moves the career forward first
+  if (process.env.UNTIL) for (let i = 0; i < 120; i++) {
+    const h = await page.evaluate(() => (window as unknown as { __app: () => { phase: string; week: number; season: number } }).__app());
+    const [ph, wk, yr] = process.env.UNTIL.split(':');
+    if (h.phase === ph && h.week >= Number(wk || 0) && h.season >= Number(yr || 0)) break;
+    await api('advance');
     await clear(page);
   }
   for (const r of (process.env.LOOK ?? '').split(',')) {

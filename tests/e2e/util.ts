@@ -37,6 +37,8 @@ export async function clear(page: Page): Promise<void> {
     if (!b) return;
     const api = (name: string, ...a: unknown[]): Promise<unknown> => page.evaluate(([n, x]) => (window as unknown as { __act: (n: string, ...a: unknown[]) => Promise<unknown> }).__act(n as string, ...(x as unknown[])), [name, a] as const);
     if (b === 'events') {
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape');
       await path(page, 'events');
       await page.locator('[data-opt="0"]').first().click();
       await page.waitForTimeout(150);
