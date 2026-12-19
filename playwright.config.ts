@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 2,
   retries: 0,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:4173/', trace: 'retain-on-failure' },
+  use: { actionTimeout: 15_000, baseURL: 'http://localhost:4173/', trace: 'retain-on-failure' },
   webServer: { command: 'npm run preview', url: 'http://localhost:4173/', reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'webkit-iphone', use: { ...devices['iPhone 13'] } },

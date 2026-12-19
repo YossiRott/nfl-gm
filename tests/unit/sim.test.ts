@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createLeague } from '../../src/engine/league/create';
+import { createLeague, teamStrength } from '../../src/engine/league/create';
 import { quickSim, runAuto, runUntilKey, simToEnd } from '../../src/engine/sim/run';
 import { newGame, simFor } from '../../src/engine/sim/game';
 import { cardOdds, fourthAdvice } from '../../src/engine/sim/playcall';
@@ -56,13 +56,13 @@ describe('calibration (600 games)', () => {
 it('a much better team wins 75-88% of its games, not all', () => {
   const lg = createLeague({ user: 0, coach: 'T', seed: 7 });
   lg.user = -1;
-  const boost = (tid: number, d: number): void => lg.players.forEach((p) => { if (p.tid === tid) for (const k in p.r) p.r[k as 'spd'] = Math.max(20, Math.min(99, p.r[k as 'spd'] + d)); });
-  boost(3, 3);
-  boost(9, -2.5);
+  // the strongest real roster against the weakest one
+  const str = [...lg.teams].sort((a, b) => teamStrength(lg, b) - teamStrength(lg, a));
+  const [top, low] = [str[0].tid, str[31].tid];
   let w = 0;
   const N = 240;
   for (let i = 0; i < N; i++) {
-    const gs = quickSim(lg, { ...lg.games[0], gid: 30000 + i, h: i % 2 ? 3 : 9, a: i % 2 ? 9 : 3 });
+    const gs = quickSim(lg, { ...lg.games[0], gid: 30000 + i, h: i % 2 ? top : low, a: i % 2 ? low : top });
     const s = i % 2 ? 1 : 0;
     if (gs.side[s].score > gs.side[1 - s].score) w++;
   }

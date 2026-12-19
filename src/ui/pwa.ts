@@ -69,8 +69,9 @@ async function register(): Promise<void> {
   offer();
   reg.addEventListener('updatefound', () => {
     const w = reg!.installing;
+    const first = !reg!.active; // the very first install is not an update
     w?.addEventListener('statechange', () => {
-      if (w.state === 'installed') offer();
+      if (w.state === 'installed' && !first) offer();
       if (w.state === 'activated' || w.state === 'installed') void checkOffline();
     });
   });

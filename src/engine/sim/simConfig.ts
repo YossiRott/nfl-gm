@@ -23,7 +23,7 @@ export const SIM = {
   pass: {
     press: { screen: 0.16, quick: 0.17, short: 0.3, deep: 0.38, pa: 0.34, trick: 0.36 }, pressPt: 0.0082, blitzPress: 0.1, protPress: -0.07,
     sack: 0.245, sackPt: 0.005, scram: 0.1, scramPt: 0.0045, throwaway: 0.1,
-    comp: { screen: 0.83, quick: 0.742, short: 0.68, deep: 0.42, pa: 0.65, trick: 0.5 }, accPt: 0.0042, sepPt: 0.0045, pressComp: -0.19,
+    comp: { screen: 0.845, quick: 0.772, short: 0.713, deep: 0.455, pa: 0.683, trick: 0.52 }, accPt: 0.0034, sepPt: 0.0037, pressComp: -0.19,
     air: { screen: [-3, 2], quick: [4, 2.5], short: [8.6, 4], deep: [26, 8], pa: [12, 6.5], trick: [20, 9] } as Record<string, [number, number]>,
     yac: { screen: 6.8, quick: 3.5, short: 2.6, deep: 3.2, pa: 3.2, trick: 4 }, yacPt: 0.035, yacLong: 0.035,
     int: { screen: 0.007, quick: 0.02, short: 0.0295, deep: 0.07, pa: 0.035, trick: 0.07 }, pressInt: 1.55,

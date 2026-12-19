@@ -952,8 +952,8 @@ export class Sim {
     const press = chance(gs, clamp(pp, 0.04, 0.75));
     let presser: Player | null = null;
     if (press) {
-      const rushers = def.blitz ? [...l.dl, l.lb[0], l.lb[1], ...(chance(gs, 0.3) ? [l.ss] : [])] : l.dl;
-      presser = weighted(gs, rushers.filter(Boolean), (p) => Math.pow(Math.max(8, RD(p, 'prs') - 38 + (p.pos === 'DE' ? 9 : p.pos === 'DT' ? 0 : 14)), 2.4));
+      const rushers = def.blitz ? [...l.dl, l.lb[0], l.lb[1], ...(chance(gs, 0.3) ? [l.ss] : [])] : [...l.dl, l.lb[0], l.lb[1]];
+      presser = weighted(gs, rushers.filter(Boolean), (p) => (def.blitz || /^(DE|DT)$/.test(p.pos) ? 1 : 0.22) * Math.pow(Math.max(8, RD(p, 'prs') - 38 + (p.pos === 'DE' ? 16 : p.pos === 'DT' ? 0 : 14)), 1.25));
       const mob = (R(qb, 'pkt') - 78) * C.sackPt + (R(qb, 'spd') - 76) * 0.002;
       if (chance(gs, clamp(C.sack + (type === 'deep' ? 0.05 : type === 'quick' || type === 'screen' ? -0.07 : 0) - mob + (RD(presser, 'prs') - 80) * 0.002, 0.04, 0.5))) {
         const fumble = chance(gs, C.sackFumble * clamp(1 - (R(qb, 'car') - 66) * 0.015, 0.5, 1.6));
@@ -971,7 +971,7 @@ export class Sim {
     const T: { p: Player; w: number; cov: Player }[] = [];
     const shadow = gs.side[d].plan.shadow;
     const add = (p: Player | undefined | null, w: number, cov: Player): void => {
-      if (p) T.push({ p, w: w * (so.plan.feature === p.id ? 1.75 : 1) * Math.pow(Math.max(0.3, (R(p, 'rte') + R(p, 'cth') - 100) / 60), 1.5), cov });
+      if (p) T.push({ p, w: w * (so.plan.feature === p.id ? 1.35 : 1) * Math.pow(Math.max(0.3, (R(p, 'rte') + R(p, 'cth') - 100) / 60), 0.3), cov });
     };
     const deepish = type === 'deep' || type === 'trick';
     if (type === 'screen') {
@@ -981,13 +981,13 @@ export class Sim {
       add(o.te[0], 12, l.lb[1] ?? l.ss);
     } else {
       const best = l.cb[0].r.man >= l.cb[1].r.man ? 0 : 1;
-      add(o.wr[0], deepish ? 34 : 28, shadow ? l.cb[best] : pick(gs, dbs));
-      add(o.wr[1], deepish ? 32 : 23, shadow ? l.cb[1 - best] : pick(gs, dbs));
+      add(o.wr[0], deepish ? 30 : 26, shadow ? l.cb[best] : pick(gs, dbs));
+      add(o.wr[1], deepish ? 29 : 21, shadow ? l.cb[1 - best] : pick(gs, dbs));
       add(o.wr[2], deepish ? 18 : 18, dbs[2]);
-      add(o.te[0], deepish ? 11 : 20, chance(gs, 0.5) ? l.ss : l.lb[1] ?? l.lb[0]);
-      add(weighted(gs, o.rb, (_, i) => [0.58, 0.36, 0.06][i]), type === 'quick' ? 17 : deepish ? 2 : 14, l.lb[0]);
-      add(o.te[1], 4, l.ss);
-      add(o.wr[3], 4, l.db6 ?? l.fs);
+      add(o.te[0], deepish ? 14 : 21, chance(gs, 0.5) ? l.ss : l.lb[1] ?? l.lb[0]);
+      add(weighted(gs, o.rb, (_, i) => [0.58, 0.36, 0.06][i]), type === 'quick' ? 20 : deepish ? 3 : 17, l.lb[0]);
+      add(o.te[1], 7, l.ss);
+      add(o.wr[3], 8, l.db6 ?? l.fs);
     }
     const tg = weighted(gs, T, (x) => x.w);
     const p = tg.p;
