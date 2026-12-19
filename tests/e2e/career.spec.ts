@@ -65,7 +65,7 @@ test('a full career year, played through the interface', async ({ page }) => {
         await page.getByRole('button', { name: 'For the rest of the game' }).click();
       }
     }
-    if (!page.url().includes('result')) await page.getByRole('button', { name: 'Game report' }).click();
+    await page.getByRole('button', { name: 'Game report' }).click({ timeout: 4000 }).catch(() => undefined); // the loop above may have tapped it already
     await expect(page).toHaveURL(/result/);
   });
   await test.step('season, playoffs and awards', async () => {

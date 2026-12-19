@@ -62,7 +62,7 @@ function Final({ v }: { v: RV }): JSX.Element {
           <span className="num w-12 text-right font-head text-[2.200rem] font-extrabold leading-none">{s[i]}</span>
         </button>
       ))}
-      <p className="px-3 py-2 text-sm text-dim">{[ot ? t('Final after overtime') : t('Final'), v.week, `${v.stadium}`, t('{n} fans', { n: int(v.res.att) }), v.res.wx.cond === 'dome' ? t('indoors') : `${t(COND[v.res.wx.cond]).toLowerCase()}, ${temp(v.res.wx.temp)}`].join(', ')}</p>
+      <p className="px-3 py-2 text-sm text-dim">{[ot ? t('Final after overtime') : t('Final'), v.week, `${v.stadium}`, t('{n} of {c} seats filled ({p}%)', { n: int(v.res.att), c: int(v.cap), p: Math.round((v.res.att / v.cap) * 100) }), v.res.wx.cond === 'dome' ? t('indoors') : `${t(COND[v.res.wx.cond]).toLowerCase()}, ${temp(v.res.wx.temp)}`].join(', ')}</p>
     </section>
   );
 }

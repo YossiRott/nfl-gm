@@ -7,7 +7,7 @@ import { act, useView } from '@/store/use';
 import { exportSave } from '@/store/careers';
 import type { ViewData } from '@/store/client';
 import { go } from '../router';
-import { COND, ago, moraleWord, temp } from '../format';
+import { COND, ago, moraleWord, int, temp } from '../format';
 import { Badge, Button, Card, Empty, IconBtn, Loading, Meter, Pill, Row, Tabs, cx } from '../components/base';
 import { PlayerRow, TeamBadge, useSlab, useTeam } from '../components/sport';
 import { AdvanceBar } from '../components/advance';
@@ -34,6 +34,7 @@ export function Matchup({ g, children }: { g: NonNullable<HomeV['next']>; childr
       <div className="px-3.5 py-3 text-sm">
         <p className="font-semibold">{g.neutral ? t('{s}, neutral site', { s: g.slotName }) : t('{s} at {p}', { s: g.slotName, p: g.stadium })}{g.rival && <> <Pill tone="warn"><Flame size={11} aria-hidden />{t('Rivalry')}</Pill></>}</p>
         <p className="mt-0.5 text-dim">{[g.wx && (g.dome ? t('Indoors') : t('{c}, {t}, wind {w} mph', { c: t(COND[g.wx.cond]), t: temp(g.wx.temp), w: Math.round(g.wx.wind) })), g.spread === 0 ? t('even matchup') : g.spread > 0 ? t('you are favored by {n}', { n: g.spread }) : t('underdog by {n}', { n: -g.spread })].filter(Boolean).join(', ')}</p>
+        <p className="num text-dim">{t('Expected crowd: {n} of {c} ({p}%)', { n: int(g.att), c: int(g.cap), p: Math.round((g.att / g.cap) * 100) })}</p>
         {children}
       </div>
     </section>

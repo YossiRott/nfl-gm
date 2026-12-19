@@ -1,6 +1,9 @@
 /** Draft: class, big board, mock draft, draft room, and the fantasy draft. */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ClipboardList, FastForward, Search as Find, Star, Wand2 } from 'lucide-react';
+import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { ArrowUp, ClipboardList, FastForward, GripVertical, Search as Find, Star, Wand2 } from 'lucide-react';
 import { t } from '@/i18n/en';
 import { confirm, useApp } from '@/store/app';
 import { act, useView } from '@/store/use';
@@ -63,18 +66,34 @@ function Class({ v }: { v: DV }): JSX.Element {
   );
 }
 function Board({ v }: { v: DV }): JSX.Element {
-  const l = v.board.map((id) => v.rows.find((r) => r.id === id)).filter((x): x is ProRow => !!x);
-  const move = (i: number, d: number): void => {
-    const ids = l.map((x) => x.id);
-    [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
-    void act('board', ids);
+  const [tmp, setTmp] = useState<{ from: number[]; ids: number[] } | null>(null);
+  const sensors = useSensors(useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }), useSensor(MouseSensor, { activationConstraint: { distance: 4 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+  // keep the dropped order on screen until the worker answers
+  const ids = tmp && tmp.from === v.board ? tmp.ids : v.board;
+  const l = ids.map((id) => v.rows.find((r) => r.id === id)).filter((x): x is ProRow => !!x);
+  const save = (next: number[]): void => {
+    setTmp({ from: v.board, ids: next });
+    void act('board', next);
+  };
+  const end = ({ active, over }: DragEndEvent): void => {
+    if (over && active.id !== over.id) save(arrayMove(ids, ids.indexOf(Number(active.id)), ids.indexOf(Number(over.id))));
   };
   return (
     <>
-      <p className="mb-3 text-sm text-dim">{t('The staff follows this order whenever it picks for you.')}</p>
+      <p className="mb-3 text-sm text-dim">{t('The staff follows this order whenever it picks for you. Hold the grip to drag, or use the arrow.')}</p>
       <div className="mb-3 grid grid-cols-2 gap-2"><Button icon={Wand2} onClick={() => void act('boardAuto')}>{t('Fill from reports')}</Button><Button disabled={!l.length} onClick={() => void act('board', [])}>{t('Clear')}</Button></div>
-      <Card flush>{l.length ? l.map((p, i) => <div key={p.id} className="flex items-center"><div className="min-w-0 flex-1"><ProLine p={{ ...p, rank: i + 1 }} /></div><IconBtn icon={ArrowUp} size={18} label={t('Move {n} up', { n: p.name })} className={cx(!i && 'invisible')} onClick={() => move(i, -1)} /><IconBtn icon={ArrowDown} size={18} label={t('Move {n} down', { n: p.name })} className={cx(i === l.length - 1 && 'invisible')} onClick={() => move(i, 1)} /></div>) : <Empty icon={Star} title={t('Your board is empty')} text={t('Tap the star next to a prospect, or fill it from the scouting reports.')} />}</Card>
+      <Card flush>{l.length ? <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={end}><SortableContext items={l.map((p) => p.id)} strategy={verticalListSortingStrategy}>{l.map((p, i) => <BoardRow key={p.id} p={p} i={i} up={() => save(arrayMove(ids, i, i - 1))} />)}</SortableContext></DndContext> : <Empty icon={Star} title={t('Your board is empty')} text={t('Tap the star next to a prospect, or fill it from the scouting reports.')} />}</Card>
     </>
+  );
+}
+function BoardRow({ p, i, up }: { p: ProRow; i: number; up: () => void }): JSX.Element {
+  const s = useSortable({ id: p.id });
+  return (
+    <div ref={s.setNodeRef} style={{ transform: CSS.Transform.toString(s.transform), transition: s.transition }} className={cx('flex items-center bg-panel', s.isDragging && 'relative z-10 bg-raised shadow-lg shadow-black/40')}>
+      <div className="min-w-0 flex-1"><ProLine p={{ ...p, rank: i + 1 }} /></div>
+      <IconBtn icon={ArrowUp} size={18} label={t('Move {n} up', { n: p.name })} className={cx(!i && 'invisible')} onClick={up} />
+      <button type="button" aria-label={t('Drag {n}', { n: p.name })} {...s.attributes} {...s.listeners} className="grid h-12 w-11 touch-none place-items-center text-faint"><GripVertical size={20} aria-hidden /></button>
+    </div>
   );
 }
 function Mock({ v }: { v: DV }): JSX.Element {
